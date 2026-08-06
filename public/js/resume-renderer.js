@@ -3,15 +3,59 @@ const A4_WIDTH_PX = 794;
 const A4_HEIGHT_PX = 1123;
 let renderFitToken = 0;
 
+// Escape user-provided content before inserting it into HTML
+function escapeHtml(str) {
+    return String(str == null ? '' : str).replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[m]));
+}
+
 function applyA4AutoFit(printArea) {
     const inner = printArea.querySelector('.a4-inner');
     if (!inner) return;
 
+    // Reset transform and fixed sizing so we can measure the natural content height
     inner.style.transform = 'none';
-    inner.style.width = `${A4_WIDTH_PX}px`;
-    inner.style.height = `${A4_HEIGHT_PX}px`;
-    inner.style.minHeight = `${A4_HEIGHT_PX}px`;
-    inner.dataset.fitScale = '1';
+    inner.style.transformOrigin = 'top left';
+    inner.style.height = 'auto';
+    inner.style.minHeight = '0';
+
+    // The width we set for scaling changes how the content wraps, which changes
+    // its height again, so converge iteratively: measure -> scale -> widen -> measure
+    let scale = 1;
+    for (let i = 0; i < 8; i++) {
+        inner.style.width = `${A4_WIDTH_PX / scale}px`;
+        const naturalHeight = inner.scrollHeight; // read forces a synchronous reflow
+        if (naturalHeight <= A4_HEIGHT_PX) {
+            scale = 1;
+            break;
+        }
+        const nextScale = A4_HEIGHT_PX / naturalHeight;
+        if (Math.abs(nextScale - scale) < 0.0005) {
+            scale = nextScale;
+            break;
+        }
+        scale = nextScale;
+    }
+
+    inner.dataset.fitScale = String(scale);
+
+    if (scale < 1) {
+        // Scale content down so the visual result fits exactly one A4 page
+        inner.style.transform = `scale(${scale})`;
+        inner.style.width = `${A4_WIDTH_PX / scale}px`;
+        inner.style.height = 'auto';
+        inner.style.minHeight = '0';
+    } else {
+        inner.style.transform = 'none';
+        inner.style.width = `${A4_WIDTH_PX}px`;
+        inner.style.height = `${A4_HEIGHT_PX}px`;
+        inner.style.minHeight = `${A4_HEIGHT_PX}px`;
+    }
 }
 
 async function settleAndApplyA4AutoFit(printArea, token = null) {
@@ -172,18 +216,40 @@ async function settleAndApplyA4AutoFit(printArea, token = null) {
             const gaps = styling.custom_gaps[tpl];
 
             // Clean lists
-            const name = (currentResumeData.name || '').toUpperCase();
-            const jobTitle = currentResumeData.job_title || '';
-            const summary = currentResumeData.summary || '';
-            const phone = currentResumeData.contact?.phone || '';
-            const email = currentResumeData.contact?.email || '';
-            const address = currentResumeData.contact?.address || '';
-            const linkedin = currentResumeData.contact?.linkedin || '';
-            const website = currentResumeData.contact?.website || '';
+            const rawName = currentResumeData.name || '';
+            const name = escapeHtml(rawName.toUpperCase());
+            const jobTitle = escapeHtml(currentResumeData.job_title || '');
+            const summary = escapeHtml(currentResumeData.summary || '');
+            const phone = escapeHtml(currentResumeData.contact?.phone || '');
+            const email = escapeHtml(currentResumeData.contact?.email || '');
+            const address = escapeHtml(currentResumeData.contact?.address || '');
+            const linkedin = escapeHtml(currentResumeData.contact?.linkedin || '');
+            const website = escapeHtml(currentResumeData.contact?.website || '');
             
             const experience = currentResumeData.experience || [];
             const education = currentResumeData.education || [];
             const skills = currentResumeData.skills || [];
+
+            // Escaped copies of section data for safe HTML interpolation
+            const experienceEscaped = experience.map(exp => ({
+                ...exp,
+                job_title: escapeHtml(exp.job_title || ''),
+                company: escapeHtml(exp.company || ''),
+                period: escapeHtml(exp.period || ''),
+                details: (exp.details || []).map(d => escapeHtml(d))
+            }));
+            const educationEscaped = education.map(edu => ({
+                ...edu,
+                degree: escapeHtml(edu.degree || ''),
+                institution: escapeHtml(edu.institution || ''),
+                period: escapeHtml(edu.period || ''),
+                gpax: escapeHtml(edu.gpax || '')
+            }));
+            const skillsEscaped = skills.map(sk => ({
+                ...sk,
+                category: escapeHtml(sk.category || ''),
+                items: escapeHtml(sk.items || '')
+            }));
 
             // Image Source
             let profilePicHtml = '';
@@ -191,10 +257,10 @@ async function settleAndApplyA4AutoFit(printArea, token = null) {
                 if (currentResumeData.profile_image) {
                     profilePicHtml = `<img src="uploads/${currentResumeData.profile_image}" class="w-full h-full object-cover rounded-full">`;
                 } else {
-                    const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2);
+                    const initials = rawName.split(' ').map(n => n[0]).join('').substring(0, 2);
                     profilePicHtml = `
                         <div class="w-full h-full rounded-full flex items-center justify-center font-bold text-white text-3xl" style="background-color: ${primaryColor}">
-                            ${initials || 'AN'}
+                            ${escapeHtml(initials || 'AN')}
                         </div>
                     `;
                 }
@@ -229,7 +295,7 @@ async function settleAndApplyA4AutoFit(printArea, token = null) {
             if (tpl === 'modern-slate') {
                 // ================= TEMPLATE: MODERN SLATE =================
                 let experienceHtml = '';
-                experience.forEach(exp => {
+                experienceEscaped.forEach(exp => {
                     let descHtml = '';
                     if (exp.details && exp.details.length > 0) {
                         descHtml = `<div class="mt-1.5 space-y-1.5 text-slate-600" style="font-size: ${sizes.expDetails}px; line-height: ${sizes.expLineHeight || 1.5}">`;
@@ -265,7 +331,7 @@ async function settleAndApplyA4AutoFit(printArea, token = null) {
                 });
 
                 let educationHtml = '';
-                education.forEach(edu => {
+                educationEscaped.forEach(edu => {
                     educationHtml += `
                         <div style="margin-bottom: ${gaps.eduItem}px">
                             <span class="font-bold" style="color: ${primaryColor}; font-size: ${sizes.eduPeriod}px">${edu.period}</span>
@@ -277,7 +343,7 @@ async function settleAndApplyA4AutoFit(printArea, token = null) {
                 });
 
                 let skillsHtml = '';
-                skills.forEach(sk => {
+                skillsEscaped.forEach(sk => {
                     skillsHtml += `
                         <table style="width: 100%; border-collapse: collapse; margin-bottom: ${gaps.skillItem}px; table-layout: fixed;">
                             <tr>
@@ -371,7 +437,7 @@ async function settleAndApplyA4AutoFit(printArea, token = null) {
             } else if (tpl === 'ivory-minimal') {
                 // ================= TEMPLATE: IVORY MINIMALIST =================
                 let experienceHtml = '';
-                experience.forEach(exp => {
+                experienceEscaped.forEach(exp => {
                     let descHtml = '';
                     if (exp.details && exp.details.length > 0) {
                         descHtml = `<div class="mt-1 text-slate-600 space-y-0.5" style="font-size: ${sizes.expDetails}px; line-height: ${sizes.expLineHeight || 1.5}">`;
@@ -404,7 +470,7 @@ async function settleAndApplyA4AutoFit(printArea, token = null) {
                 });
 
                 let educationHtml = '';
-                education.forEach(edu => {
+                educationEscaped.forEach(edu => {
                     educationHtml += `
                         <div style="margin-bottom: ${gaps.eduItem}px">
                             <div class="flex justify-between items-baseline mb-0.5">
@@ -421,7 +487,7 @@ async function settleAndApplyA4AutoFit(printArea, token = null) {
                 });
 
                 let skillsHtml = '';
-                skills.forEach(sk => {
+                skillsEscaped.forEach(sk => {
                     skillsHtml += `
                         <div class="flex gap-2 flex-wrap" style="font-size: ${sizes.skillItems}px; margin-bottom: ${gaps.skillItem}px">
                             <span class="font-bold text-slate-900 min-w-[120px] shrink-0 break-words" style="font-size: ${sizes.skillCat}px">${sk.category}:</span>
@@ -520,7 +586,7 @@ async function settleAndApplyA4AutoFit(printArea, token = null) {
                 });
 
                 let educationHtml = '';
-                education.forEach(edu => {
+                educationEscaped.forEach(edu => {
                     educationHtml += `
                         <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-100" style="margin-bottom: ${gaps.eduItem}px">
                             <span class="font-bold text-slate-400" style="font-size: ${sizes.eduPeriod}px">${edu.period}</span>
@@ -532,7 +598,7 @@ async function settleAndApplyA4AutoFit(printArea, token = null) {
                 });
 
                 let skillsHtml = '';
-                skills.forEach(sk => {
+                skillsEscaped.forEach(sk => {
                     const tagBadges = sk.items.split(',').map(tag => {
                         return `<span class="inline-block font-medium bg-slate-100 text-slate-700 px-2 rounded border border-slate-200 text-center break-words" style="line-height: 1.2; padding: 4px 6px; vertical-align: middle; font-size: ${sizes.skillItems}px">${tag.trim()}</span>`;
                     }).join(' ');
@@ -627,7 +693,7 @@ async function settleAndApplyA4AutoFit(printArea, token = null) {
             } else if (tpl === 'creative-lavender') {
                 // ================= TEMPLATE: CREATIVE LAVENDER =================
                 let experienceHtml = '';
-                experience.forEach(exp => {
+                experienceEscaped.forEach(exp => {
                     let descHtml = '';
                     if (exp.details && exp.details.length > 0) {
                         descHtml = `<div class="mt-1.5 space-y-1 text-slate-600" style="font-size: ${sizes.expDetails}px; line-height: ${sizes.expLineHeight || 1.5}">`;
@@ -657,7 +723,7 @@ async function settleAndApplyA4AutoFit(printArea, token = null) {
                 });
 
                 let educationHtml = '';
-                education.forEach(edu => {
+                educationEscaped.forEach(edu => {
                     educationHtml += `
                         <div style="margin-bottom: ${gaps.eduItem}px">
                             <span class="font-bold text-slate-400" style="font-size: ${sizes.eduPeriod}px">${edu.period}</span>
@@ -669,7 +735,7 @@ async function settleAndApplyA4AutoFit(printArea, token = null) {
                 });
 
                 let skillsHtml = '';
-                skills.forEach(sk => {
+                skillsEscaped.forEach(sk => {
                     skillsHtml += `
                         <div class="w-[calc(50%-8px)] min-w-[120px] shrink-0" style="margin-bottom: ${gaps.skillItem}px">
                             <span class="font-bold block text-slate-700 mb-1.5 uppercase tracking-wide break-words" style="font-size: ${sizes.skillCat}px">${sk.category}</span>
@@ -762,7 +828,7 @@ async function settleAndApplyA4AutoFit(printArea, token = null) {
 
         // Helper: Capture element inside a clean, isolated onscreen sandbox (hidden under Swal overlay)
         async function captureA4CanvasClean() {
-            if (!printArea) printArea = document.getElementById('resume-print-area');
+            const printArea = document.getElementById('resume-print-area');
             const originalParent = printArea.parentElement;
             const originalSibling = printArea.nextSibling;
 

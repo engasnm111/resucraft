@@ -136,6 +136,9 @@ app.post('/api/resumes', (req, res) => {
                 if (err) {
                     return res.status(500).json({ status: 'error', message: err.message });
                 }
+                if (this.changes === 0) {
+                    return res.status(404).json({ status: 'error', message: 'Resume not found' });
+                }
                 res.json({ status: 'success', id: id, message: 'Resume saved successfully' });
             }
         );
@@ -218,7 +221,8 @@ app.get('/api/resumes/:id/export', async (req, res) => {
         }
 
         const title = row.title || 'resume';
-        const filename = `${title.toLowerCase().replace(/\s+/g, '_')}.${format}`;
+        const safeTitle = title.toLowerCase().replace(/[^\w\u0E00-\u0E7F-]+/g, '_').replace(/^_+|_+$/g, '') || 'resume';
+        const filename = `${safeTitle}.${format}`;
 
         let browser;
         try {
@@ -278,6 +282,22 @@ app.get('/api/resumes/:id/export', async (req, res) => {
             }
         }
     });
+});
+
+// Error handler (multer upload errors, JSON parsing, etc.) -> always JSON
+app.use((err, req, res, next) => {
+    if (err) {
+        let status = 500;
+        if (err instanceof multer.MulterError) {
+            status = err.code === 'LIMIT_FILE_SIZE' ? 413 : 400;
+        } else if (err.type === 'entity.parse.failed') {
+            status = 400;
+        } else if (err.message && err.message.includes('Invalid image type')) {
+            status = 400;
+        }
+        return res.status(status).json({ status: 'error', message: err.message || 'Server error' });
+    }
+    next();
 });
 
 app.listen(PORT, () => {

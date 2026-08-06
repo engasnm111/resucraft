@@ -631,7 +631,7 @@
             <!-- Preview Container -->
             <div class="preview-pane-scroll p-6 bg-slate-950 flex-grow scroll-smooth" id="preview-viewport">
                 <!-- Scale Wrapper -->
-                <div id="scale-wrapper" class="origin-top" style="transform: scale(0.85);">
+                <div id="scale-wrapper" class="origin-top" style="transform: scale(0.80);">
                     <div id="resume-print-area" class="a4-page overflow-hidden print-container">
                         <!-- Dynamic resume template content is rendered here -->
                     </div>
@@ -1053,7 +1053,7 @@
                     exp.details.forEach((det, dIdx) => {
                         detailsHtml += `
                             <div class="flex items-center gap-2">
-                                <input type="text" value="${det.replace(/"/g, '&quot;')}" oninput="updateExperienceDetail(${idx}, ${dIdx}, this.value)" class="flex-grow bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded px-3 py-1.5 text-xs text-gray-300 outline-none" placeholder="รายละเอียดหน้าที่ความรับผิดชอบ...">
+                                <input type="text" value="${escapeHtml(det)}" oninput="updateExperienceDetail(${idx}, ${dIdx}, this.value)" class="flex-grow bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded px-3 py-1.5 text-xs text-gray-300 outline-none" placeholder="รายละเอียดหน้าที่ความรับผิดชอบ...">
                                 <button onclick="removeExperienceDetail(${idx}, ${dIdx})" class="text-rose-500 hover:text-rose-400 text-sm p-1" title="ลบข้อนี"><i class="fa-solid fa-xmark"></i></button>
                             </div>
                         `;
@@ -1072,15 +1072,15 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-1">
                         <div>
                             <label class="block text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">ตำแหน่งงาน</label>
-                            <input type="text" value="${exp.job_title || ''}" oninput="updateExperienceField(${idx}, 'job_title', this.value)" class="w-full bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-gray-300 outline-none transition" placeholder="เช่น Senior Developer">
+                            <input type="text" value="${escapeHtml(exp.job_title || '')}" oninput="updateExperienceField(${idx}, 'job_title', this.value)" class="w-full bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-gray-300 outline-none transition" placeholder="เช่น Senior Developer">
                         </div>
                         <div>
                             <label class="block text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">ชื่อบริษัท / องค์กร</label>
-                            <input type="text" value="${exp.company || ''}" oninput="updateExperienceField(${idx}, 'company', this.value)" class="w-full bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-gray-300 outline-none transition" placeholder="เช่น PM Center Co., Ltd.">
+                            <input type="text" value="${escapeHtml(exp.company || '')}" oninput="updateExperienceField(${idx}, 'company', this.value)" class="w-full bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-gray-300 outline-none transition" placeholder="เช่น PM Center Co., Ltd.">
                         </div>
                         <div>
                             <label class="block text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">ระยะเวลาที่ทำ</label>
-                            <input type="text" value="${exp.period || ''}" oninput="updateExperienceField(${idx}, 'period', this.value)" class="w-full bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-gray-300 outline-none transition" placeholder="เช่น พ.ค. 2023 - ปัจจุบัน">
+                            <input type="text" value="${escapeHtml(exp.period || '')}" oninput="updateExperienceField(${idx}, 'period', this.value)" class="w-full bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-gray-300 outline-none transition" placeholder="เช่น พ.ค. 2023 - ปัจจุบัน">
                         </div>
                     </div>
 
@@ -1188,19 +1188,19 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-1">
                         <div>
                             <label class="block text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">วุฒิการศึกษา / สาขา</label>
-                            <input type="text" value="${edu.degree || ''}" oninput="updateEducationField(${idx}, 'degree', this.value)" class="w-full bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-gray-300 outline-none transition" placeholder="เช่น วท.บ. วิทยาการคอมพิวเตอร์">
+                            <input type="text" value="${escapeHtml(edu.degree || '')}" oninput="updateEducationField(${idx}, 'degree', this.value)" class="w-full bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-gray-300 outline-none transition" placeholder="เช่น วท.บ. วิทยาการคอมพิวเตอร์">
                         </div>
                         <div>
                             <label class="block text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">สถาบันการศึกษา</label>
-                            <input type="text" value="${edu.institution || ''}" oninput="updateEducationField(${idx}, 'institution', this.value)" class="w-full bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-gray-300 outline-none transition" placeholder="เช่น มหาวิทยาลัยหอการค้าไทย">
+                            <input type="text" value="${escapeHtml(edu.institution || '')}" oninput="updateEducationField(${idx}, 'institution', this.value)" class="w-full bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-gray-300 outline-none transition" placeholder="เช่น มหาวิทยาลัยหอการค้าไทย">
                         </div>
                         <div>
                             <label class="block text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">ระยะเวลาเรียน</label>
-                            <input type="text" value="${edu.period || ''}" oninput="updateEducationField(${idx}, 'period', this.value)" class="w-full bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-gray-300 outline-none transition" placeholder="เช่น 2019 - 2022">
+                            <input type="text" value="${escapeHtml(edu.period || '')}" oninput="updateEducationField(${idx}, 'period', this.value)" class="w-full bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-gray-300 outline-none transition" placeholder="เช่น 2019 - 2022">
                         </div>
                         <div>
                             <label class="block text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">เกรดเฉลี่ย (GPAX / ผลงาน)</label>
-                            <input type="text" value="${edu.gpax || ''}" oninput="updateEducationField(${idx}, 'gpax', this.value)" class="w-full bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-gray-300 outline-none transition" placeholder="เช่น 3.42 (เกียรตินิยมอันดับ 2)">
+                            <input type="text" value="${escapeHtml(edu.gpax || '')}" oninput="updateEducationField(${idx}, 'gpax', this.value)" class="w-full bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-gray-300 outline-none transition" placeholder="เช่น 3.42 (เกียรตินิยมอันดับ 2)">
                         </div>
                     </div>
                 `;
@@ -1270,11 +1270,11 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                         <div class="md:col-span-1">
                             <label class="block text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">กลุ่มทักษะ</label>
-                            <input type="text" value="${skill.category || ''}" oninput="updateSkillField(${idx}, 'category', this.value)" class="w-full bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-gray-300 outline-none transition" placeholder="เช่น Languages, Databases">
+                            <input type="text" value="${escapeHtml(skill.category || '')}" oninput="updateSkillField(${idx}, 'category', this.value)" class="w-full bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-gray-300 outline-none transition" placeholder="เช่น Languages, Databases">
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-[10px] uppercase tracking-wider font-semibold text-gray-500 mb-1">รายการทักษะ (คั่นด้วยเครื่องหมายจุลภาค ',')</label>
-                            <input type="text" value="${skill.items || ''}" oninput="updateSkillField(${idx}, 'items', this.value)" class="w-full bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-gray-300 outline-none transition" placeholder="เช่น Python, JS, C# (คั่นด้วยกิ๊กกิ๊ก)">
+                            <input type="text" value="${escapeHtml(skill.items || '')}" oninput="updateSkillField(${idx}, 'items', this.value)" class="w-full bg-slate-900 border border-gray-800 focus:border-emerald-500 rounded-lg px-3 py-2 text-xs text-gray-300 outline-none transition" placeholder="เช่น Python, JS, C# (คั่นด้วยกิ๊กกิ๊ก)">
                         </div>
                     </div>
                 `;
@@ -1366,7 +1366,7 @@
                 // Generate initials based on name
                 const name = currentResumeData.name || 'AN';
                 const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-                previewEl.innerHTML = `<span id="initials-placeholder">${initials || 'AN'}</span>`;
+                previewEl.innerHTML = `<span id="initials-placeholder">${escapeHtml(initials || 'AN')}</span>`;
             }
         }
 
@@ -1841,46 +1841,53 @@
             renderCustomGapControls();
             triggerAutoSave();
         }
-        async function exportToImage() {
+        async function exportResume(format) {
             if (!currentResumeId) return;
             await saveResume(false);
-            
+
             Swal.fire({
-                title: 'กำลังดาวน์โหลดรูปภาพ...',
-                text: 'ระบบกำลังเรนเดอร์พิกเซลผ่านเซิร์ฟเวอร์',
+                title: format === 'pdf' ? 'กำลังดาวน์โหลด PDF...' : 'กำลังดาวน์โหลดรูปภาพ...',
+                text: 'ระบบกำลังเรนเดอร์ผ่านเซิร์ฟเวอร์',
                 allowOutsideClick: false,
                 didOpen: () => {
                     Swal.showLoading();
                 }
             });
-            
-            window.location.href = `/api/resumes/${currentResumeId}/export?format=png`;
-            
-            setTimeout(() => {
+
+            try {
+                const res = await fetch(`/api/resumes/${currentResumeId}/export?format=${format}`);
+                if (!res.ok) {
+                    throw new Error(`Export failed (${res.status})`);
+                }
+                const blob = await res.blob();
+                const cd = res.headers.get('content-disposition') || '';
+                const match = cd.match(/filename="?([^";]+)"?/i);
+                const filename = match ? match[1] : `resume.${format}`;
+
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+
                 Swal.close();
-                showToast('success', 'ดาวน์โหลดรูปภาพสำเร็จ!');
-            }, 2000);
+                showToast('success', format === 'pdf' ? 'ดาวน์โหลด PDF สำเร็จ!' : 'ดาวน์โหลดรูปภาพสำเร็จ!');
+            } catch (err) {
+                console.error('Export error:', err);
+                Swal.close();
+                showToast('error', 'ส่งออกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
+            }
         }
 
-        async function exportToPDF() {
-            if (!currentResumeId) return;
-            await saveResume(false);
-            
-            Swal.fire({
-                title: 'กำลังดาวน์โหลด PDF...',
-                text: 'ระบบกำลังสร้างไฟล์กระดาษ A4 หน้าเดียวผ่านเซิร์ฟเวอร์',
-                allowOutsideClick: false,
-                didOpen: () => {
-                    Swal.showLoading();
-                }
-            });
-            
-            window.location.href = `/api/resumes/${currentResumeId}/export?format=pdf`;
-            
-            setTimeout(() => {
-                Swal.close();
-                showToast('success', 'ดาวน์โหลด PDF สำเร็จ!');
-            }, 2500);
+        function exportToImage() {
+            exportResume('png');
+        }
+
+        function exportToPDF() {
+            exportResume('pdf');
         }
     </script>
 </body>

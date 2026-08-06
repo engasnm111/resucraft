@@ -1,95 +1,92 @@
-# 📄 Antigravity Resume Builder (Pixel-Perfect Resume Builder)
+# 📄 Antigravity Resume Builder
 
-ระบบสร้างเรซูเม่ออนไลน์ระดับมืออาชีพที่แสดงผลได้อย่างแม่นยำ (Pixel-perfect) พร้อมความสามารถในการส่งออก (Export) เป็น PDF และรูปภาพ PNG ความละเอียดสูงผ่านการใช้ Puppeteer บน Server-side
-
----
-
-## ✨ คุณสมบัติเด่น (Key Features)
-
-*   **A4 Auto-Fit Engine**: มีอัลกอริทึมคำนวณพื้นที่หน้ากระดาษ A4 (794x1123 px) อัตโนมัติ หากข้อมูลยาวเกินไป ระบบจะสเกลขนาดตัวอักษรและระยะขอบลงให้พอดีในหน้าเดียวอย่างสมบูรณ์แบบโดยที่ตัวอักษรไม่ตกขอบหรือโดนตัดขาด
-*   **Dynamic Customization**: ปรับแต่งธีมสีหลัก, ระยะขอบ (Compact, Normal, Spacious), ขนาดตัวอักษร (Small, Medium, Large) และฟอนต์ยอดนิยมทั้งภาษาไทยและอังกฤษ เช่น Prompt, Sarabun, Noto Sans Thai, Inter, Lora, และ Playfair Display
-*   **Fully Functional Resume API**: จัดการข้อมูลเรซูเม่ได้อย่างยืดหยุ่น (สร้าง, บันทึก, ลบ, คัดลอก/Duplicate เรซูเม่พร้อมคัดลอกรูปภาพโปรไฟล์อัตโนมัติ)
-*   **High-Resolution Server-side Export**: ส่งออกเรซูเม่เป็น **A4 PDF** หรือ **PNG ความละเอียดสูง (2x DPI Scale)** ด้วยการสั่งงานผ่าน Puppeteer (Headless Browser) จากหลังบ้าน เพื่อให้แน่ใจว่าหน้าตาไฟล์เอกสารที่ได้จะเหมือนกับสิ่งที่เห็นบนหน้าจอ 100%
-*   **Profile Image Upload**: รองรับการอัปโหลดและจัดการรูปภาพโปรไฟล์ผ่าน Multer Middleware
+A professional, pixel-perfect online resume builder with high-resolution **PDF** and **PNG** export rendered server-side via Puppeteer (Headless Chrome).
 
 ---
 
-## 🛠️ Stack เทคโนโลยี (Tech Stack)
+## ✨ Key Features
+
+*   **A4 Auto-Fit Engine**: Automatically measures the A4 canvas (794×1123 px) and scales typography and spacing so the entire resume fits perfectly on a single page — no text clipped, no overflow, every time.
+*   **Dynamic Customization**: Adjust the accent color, margins (Compact / Normal / Spacious), font size (Small / Medium / Large), and popular Thai & English font families such as Prompt, Sarabun, Noto Sans Thai, Inter, Lora, and Playfair Display.
+*   **Fully Functional Resume API**: Create, save, delete, and duplicate resumes (including automatic profile-image copying).
+*   **High-Resolution Server-side Export**: Export to **A4 PDF** or **PNG at 2x DPI scale** using Puppeteer (headless browser), so the exported document matches the on-screen preview 100%.
+*   **Profile Image Upload**: Upload and manage profile images through Multer middleware (JPG, PNG, GIF, WEBP — max 5 MB).
+
+---
+
+## 🛠️ Tech Stack
 
 ### Frontend
-*   **HTML5 & Vanilla JavaScript** (โครงสร้างและการประมวลผลบนเบราว์เซอร์)
-*   **Tailwind CSS** (สำหรับ UI ที่สวยงาม ทันสมัย และ Responsive)
-*   **FontAwesome Icons** (สัญลักษณ์และไอคอนประกอบ)
-*   **SweetAlert2** (ระบบแจ้งเตือนแบบ Pop-up ที่สวยงาม)
+*   **HTML5 & Vanilla JavaScript** (structure and client-side logic)
+*   **Tailwind CSS** (modern, responsive UI)
+*   **FontAwesome Icons** (icons)
+*   **SweetAlert2** (beautiful pop-up notifications)
 
 ### Backend
-*   **Node.js & Express** (Server และ RESTful API)
-*   **Multer** (ระบบจัดการไฟล์อัปโหลดรูปภาพ)
-*   **Puppeteer** (เครื่องมือจำลองเบราว์เซอร์สำหรับส่งออก PDF/PNG)
-*   **SQLite3** (ฐานข้อมูลสำหรับจัดเก็บข้อมูลเรซูเม่และเส้นทางรูปภาพ)
+*   **Node.js & Express** (server & RESTful API)
+*   **Multer** (file uploads)
+*   **Puppeteer** (headless browser rendering for PDF/PNG export)
+*   **SQLite3** (local database storing resumes and image paths)
 
 ---
 
-## ⚙️ ขั้นตอนการติดตั้งและรันโปรแกรม (Setup & Installation)
+## ⚙️ Setup & Installation
 
-### 1. ความต้องการของระบบ (Prerequisites)
-*   [Node.js](https://nodejs.org/) (เวอร์ชัน 16 ขึ้นไป)
-*   [Google Chrome](https://www.google.com/chrome/) (ระบบจะเรียกใช้ Chrome หลักบน Windows อัตโนมัติเพื่อความรวดเร็วและประหยัดพื้นที่ในการติดตั้ง Puppeteer หรือดาวน์โหลด Chromium ในขั้นตอนถัดไป)
+### 1. Prerequisites
+*   [Node.js](https://nodejs.org/) (v16 or later)
+*   [Google Chrome](https://www.google.com/chrome/) (the server uses an installed Chrome on Windows automatically for speed; otherwise Puppeteer will use its bundled Chromium)
 
-### 2. ติดตั้ง Dependencies
-เปิด Terminal ในโฟลเดอร์ของโปรเจกต์แล้วรันคำสั่ง:
+### 2. Install Dependencies
+Open a terminal in the project folder and run:
 ```bash
 npm install
 ```
 
-### 3. รันเซิร์ฟเวอร์
-เริ่มต้นเซิร์ฟเวอร์ในโหมดพัฒนา (Development Mode):
+### 3. Run the Server
 ```bash
 npm run dev
-# หรือ
+# or
 npm start
 ```
-เซิร์ฟเวอร์จะรันที่ [http://localhost:3000](http://localhost:3000)
+The server runs at [http://localhost:3000](http://localhost:3000).
 
 ---
 
-## 🌐 โครงสร้าง API Endpoints
+## 🌐 API Endpoints
 
-| Method | Endpoint | รายละเอียด (Description) |
+| Method | Endpoint | Description |
 |---|---|---|
-| **GET** | `/api/resumes` | แสดงรายชื่อเรซูเม่ทั้งหมดที่บันทึกไว้ |
-| **GET** | `/api/resumes/:id` | ดึงข้อมูล JSON ของเรซูเม่ตาม ID ที่ระบุ |
-| **POST** | `/api/resumes` | บันทึกข้อมูลเรซูเม่ใหม่ หรืออัปเดตข้อมูลเรซูเม่เดิม |
-| **DELETE** | `/api/resumes/:id` | ลบเรซูเม่ตาม ID |
-| **POST** | `/api/resumes/:id/duplicate` | คัดลอกเรซูเม่ (Clone) พร้อมคัดลอกรูปโปรไฟล์แยกไฟล์ใหม่ |
-| **POST** | `/api/resumes/upload-image` | อัปโหลดรูปภาพโปรไฟล์ใหม่ลงในเซิร์ฟเวอร์ (จำกัด 5MB) |
-| **GET** | `/api/resumes/:id/export?format=pdf` | ส่งออกเรซูเม่เป็นไฟล์ **PDF** ขนาด A4 |
-| **GET** | `/api/resumes/:id/export?format=png` | ส่งออกเรซูเม่เป็นรูปภาพ **PNG (2x DPI Scale)** |
+| **GET** | `/api/resumes` | List all saved resumes |
+| **GET** | `/api/resumes/:id` | Fetch the full JSON data of a resume |
+| **POST** | `/api/resumes` | Create a new resume or update an existing one |
+| **DELETE** | `/api/resumes/:id` | Delete a resume |
+| **POST** | `/api/resumes/:id/duplicate` | Duplicate a resume (clones the profile image too) |
+| **POST** | `/api/resumes/upload-image` | Upload a new profile image (max 5 MB) |
+| **GET** | `/api/resumes/:id/export?format=pdf` | Export the resume as an **A4 PDF** |
+| **GET** | `/api/resumes/:id/export?format=png` | Export the resume as a **PNG image (2x DPI scale)** |
 
 ---
 
-## 📂 โครงสร้างโฟลเดอร์ (Project Structure)
+## 📂 Project Structure
 
 ```text
 resume/
-├── .agents/               # โฟลเดอร์การตั้งค่าความร่วมมือของ Agent
-├── .git/                  # โฟลเดอร์ Git repository
-├── node_modules/          # โฟลเดอร์บันทึกไลบรารีของโปรเจกต์
-├── public/                # โฟลเดอร์ให้บริการไฟล์สถิต (Static Assets)
+├── public/                 # Static assets served by Express
 │   ├── js/
-│   │   └── resume-renderer.js # ระบบหลักในการเรนเดอร์เรซูเม่และจัดการหน้ากระดาษ A4
-│   ├── export-preview.html    # หน้าสำหรับให้ Puppeteer สแกนเพื่อส่งออก PDF/PNG
-│   └── index.html             # อินเตอร์เฟสหน้าเว็บหลักของโปรแกรมสร้างเรซูเม่
-├── uploads/               # โฟลเดอร์หลักสำหรับจัดเก็บรูปภาพโปรไฟล์ตั้งต้น
-├── .gitignore             # ไฟล์กำหนดข้อยกเว้นไม่บันทึกข้อมูลเข้า Git
-├── example.html           # หน้าตัวอย่างหน้าตาเรซูเม่ที่เสร็จสมบูรณ์
-├── package.json           # ไฟล์กำหนดคุณสมบัติและสคริปต์ของโปรเจกต์
-├── resume_builder.db      # ฐานข้อมูล SQLite3 (ถูกจำลองขึ้นในเครื่อง)
-└── server.js              # ระบบหลังบ้านและ Express Server หลัก
+│   │   └── resume-renderer.js # Core A4 rendering & auto-fit engine
+│   ├── export-preview.html    # Preview page Puppeteer captures for PDF/PNG export
+│   ├── uploads/               # Uploaded profile images
+│   └── index.html             # Main resume builder interface
+├── uploads/                # Legacy root uploads (migrated to public/uploads on startup)
+├── .gitignore              # Git ignore rules
+├── example.html            # Standalone example resume
+├── package.json            # Project metadata & scripts
+├── resume_builder.db       # SQLite3 database (auto-created)
+└── server.js               # Express server & REST API
 ```
 
 ---
 
-## 📄 ข้อมูลใบอนุญาต (License)
+## 📄 License
 
-โปรเจกต์นี้ได้รับการพัฒนาขึ้นเพื่ออำนวยความสะดวกในการจัดทำเรซูเม่แบบ Pixel-Perfect
+This project was built to make pixel-perfect resume creation fast and easy.
