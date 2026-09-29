@@ -6,8 +6,66 @@ const multer = require('multer');
 const cors = require('cors');
 const puppeteer = require('puppeteer');
 
+// Load environment variables from .env if present
+const envPath = path.join(__dirname, '.env');
+if (fs.existsSync(envPath)) {
+    if (typeof process.loadEnvFile === 'function') {
+        try {
+            process.loadEnvFile(envPath);
+        } catch (e) {
+            console.warn('Warning: Could not load .env with process.loadEnvFile:', e.message);
+        }
+    } else {
+        const envContent = fs.readFileSync(envPath, 'utf8');
+        envContent.split(/\r?\n/).forEach(line => {
+            const trimmed = line.trim();
+            if (trimmed && !trimmed.startsWith('#')) {
+                const eqIdx = trimmed.indexOf('=');
+                if (eqIdx !== -1) {
+                    const key = trimmed.slice(0, eqIdx).trim();
+                    let val = trimmed.slice(eqIdx + 1).trim();
+                    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+                        val = val.slice(1, -1);
+                    }
+                    if (!(key in process.env)) {
+                        process.env[key] = val;
+                    }
+                }
+            }
+        });
+    }
+}
+
 const app = express();
-const PORT = 3000;
+const PORT = parseInt(process.env.PORT, 10) || 3000;
+
+// Resolve Chrome / Chromium executable path
+function getChromeExecutablePath() {
+    const envPath = process.env.PUPPETEER_EXECUTABLE_PATH || process.env.CHROME_PATH;
+    if (envPath && fs.existsSync(envPath)) {
+        return envPath;
+    }
+
+    const candidates = [
+        'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+        'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+        process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'Google\\Chrome\\Application\\chrome.exe') : null,
+        'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+        'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+        '/usr/bin/chromium',
+        '/usr/bin/chromium-browser',
+        '/usr/bin/google-chrome',
+        '/usr/bin/google-chrome-stable',
+        '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+    ].filter(Boolean);
+
+    for (const cand of candidates) {
+        if (fs.existsSync(cand)) {
+            return cand;
+        }
+    }
+    return null;
+}
 
 // Enable CORS and JSON parsing
 app.use(cors());
@@ -15,7 +73,7 @@ app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 
 // Database connection
-const dbPath = path.join(__dirname, 'resume_builder.db');
+const dbPath = process.env.DATABASE_PATH || path.join(__dirname, 'resume_builder.db');
 const db = new sqlite3.Database(dbPath, (err) => {
     if (err) {
         console.error('Database connection error:', err.message);
@@ -223,17 +281,19 @@ app.get('/api/resumes/:id/export', async (req, res) => {
         const title = row.title || 'resume';
         const safeTitle = title.toLowerCase().replace(/[^\w\u0E00-\u0E7F-]+/g, '_').replace(/^_+|_+$/g, '') || 'resume';
         const filename = `${safeTitle}.${format}`;
+        const encodedFilename = encodeURIComponent(filename);
+        const asciiFallback = filename.replace(/[^\x20-\x7E]/g, '_') || `resume.${format}`;
+        const contentDisposition = `attachment; filename="${asciiFallback}"; filename*=UTF-8''${encodedFilename}`;
 
         let browser;
         try {
-            // Check for installed Google Chrome to avoid downloading chromium binary if needed
-            const chromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
             const launchOptions = {
                 headless: true,
-                args: ['--no-sandbox', '--disable-setuid-sandbox']
+                args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']
             };
-            if (fs.existsSync(chromePath)) {
-                launchOptions.executablePath = chromePath;
+            const executablePath = getChromeExecutablePath();
+            if (executablePath) {
+                launchOptions.executablePath = executablePath;
             }
 
             browser = await puppeteer.launch(launchOptions);
@@ -262,7 +322,7 @@ app.get('/api/resumes/:id/export', async (req, res) => {
                     margin: { top: '0px', right: '0px', bottom: '0px', left: '0px' }
                 });
                 res.setHeader('Content-Type', 'application/pdf');
-                res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+                res.setHeader('Content-Disposition', contentDisposition);
                 res.send(Buffer.from(pdfBuffer));
             } else {
                 const imgBuffer = await page.screenshot({
@@ -270,7 +330,7 @@ app.get('/api/resumes/:id/export', async (req, res) => {
                     fullPage: false
                 });
                 res.setHeader('Content-Type', 'image/png');
-                res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+                res.setHeader('Content-Disposition', contentDisposition);
                 res.send(Buffer.from(imgBuffer));
             }
         } catch (error) {

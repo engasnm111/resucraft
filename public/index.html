@@ -248,13 +248,13 @@
     </header>
 
     <!-- Main Workspace -->
-    <main class="flex-grow grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 overflow-hidden h-[calc(100vh-76px)]">
+    <main class="flex-grow grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 overflow-hidden h-[calc(100vh-76px)] min-h-[550px]">
         
         <!-- Left Panel: Editor (5 Columns) -->
         <section class="no-print lg:col-span-6 xl:col-span-5 flex flex-col h-full bg-[#111827] border border-gray-800 rounded-2xl shadow-2xl overflow-hidden">
             
             <!-- Tabs Headers -->
-            <div class="flex overflow-x-auto bg-slate-950 border-b border-gray-800 text-sm font-medium">
+            <div class="flex shrink-0 overflow-x-auto bg-slate-950 border-b border-gray-800 text-sm font-medium">
                 <button onclick="switchTab('tab-general')" class="tab-btn px-4 py-3 border-b-2 border-emerald-500 text-emerald-400 flex items-center gap-2 shrink-0 transition" data-tab="tab-general">
                     <i class="fa-solid fa-user"></i> ข้อมูลทั่วไป
                 </button>
@@ -276,7 +276,7 @@
             </div>
 
             <!-- Tab Contents Container -->
-            <div class="flex-grow p-6 overflow-y-auto space-y-6">
+            <div class="flex-grow min-h-0 p-6 overflow-y-auto space-y-6">
 
                 <!-- Tab: General Info -->
                 <div id="tab-general" class="tab-content block space-y-4">
@@ -598,7 +598,7 @@
         <section class="lg:col-span-6 xl:col-span-7 flex flex-col h-full bg-slate-950 border border-gray-800 rounded-2xl overflow-hidden shadow-2xl relative">
             
             <!-- Preview Toolbar -->
-            <div class="no-print bg-slate-900 border-b border-gray-800 px-6 py-3 flex items-center justify-between">
+            <div class="no-print bg-slate-900 border-b border-gray-800 px-6 py-3 flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-3">
                     <span class="text-xs uppercase font-bold tracking-wider text-gray-500">Live Preview (A4)</span>
                     
@@ -629,7 +629,7 @@
             </div>
 
             <!-- Preview Container -->
-            <div class="preview-pane-scroll p-6 bg-slate-950 flex-grow scroll-smooth" id="preview-viewport">
+            <div class="preview-pane-scroll p-6 bg-slate-950 flex-grow min-h-0 scroll-smooth" id="preview-viewport">
                 <!-- Scale Wrapper -->
                 <div id="scale-wrapper" class="origin-top" style="transform: scale(0.80);">
                     <div id="resume-print-area" class="a4-page overflow-hidden print-container">
@@ -1861,8 +1861,18 @@
                 }
                 const blob = await res.blob();
                 const cd = res.headers.get('content-disposition') || '';
-                const match = cd.match(/filename="?([^";]+)"?/i);
-                const filename = match ? match[1] : `resume.${format}`;
+                let filename = `resume.${format}`;
+                const utf8Match = cd.match(/filename\*=UTF-8''([^;]+)/i);
+                if (utf8Match) {
+                    try {
+                        filename = decodeURIComponent(utf8Match[1]);
+                    } catch (e) {
+                        filename = utf8Match[1];
+                    }
+                } else {
+                    const match = cd.match(/filename="?([^";]+)"?/i);
+                    if (match) filename = match[1];
+                }
 
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
