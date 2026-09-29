@@ -13,7 +13,9 @@
     *   เลือกเทมเพลตเรซูเม่ยอดนิยม (Modern Slate, Ivory Minimalist, Tech Emerald, Creative Lavender)
     *   ปรับเปลี่ยนสี Accent Color, ขอบกระดาษ (Margins), ขนาดตัวอักษร และเลือกฟอนต์สวยงามทั้งไทยและสากล เช่น Prompt, Sarabun, Noto Sans Thai, Inter, Lora, Playfair Display
 *   **ระบบจัดการโปรไฟล์เรซูเม่ (Resume Management API)**: สร้างใหม่, บันทึกอัตโนมัติ (Auto-save), เปลี่ยนชื่อ, คัดลอก (Duplicate) พร้อมโคลนรูปโปรไฟล์ และลบเรซูเม่
-*   **อัปโหลดรูปภาพโปรไฟล์ (Profile Image Upload)**: จัดการผ่าน Multer รองรับ JPG, PNG, GIF, WEBP สูงสุด 5 MB
+*   **อัปโหลดและปรับขนาดรูปภาพโปรไฟล์ (Adjustable Profile Picture)**:
+    *   อัปโหลดรูปภาพผ่าน Multer รองรับ JPG, PNG, GIF, WEBP สูงสุด 5 MB
+    *   มีปุ่ม **เพิ่ม (+) / ลด (-) ขนาดรูปภาพ** พร้อมแสดงขนาดพิกเซลแบบเรียลไทม์ และปุ่มรีเซ็ตค่าเริ่มต้น ช่วยแก้ปัญหารูปขนาดเล็กเกินไปในเทมเพลตต่างๆ
 *   **Server-Side Export Engine**: เรนเดอร์เอกสารผ่าน Headless Chrome ฝั่งเซิร์ฟเวอร์ ให้ผลลัพธ์ไฟล์ PDF และ PNG ตรงกับหน้าจอ Live Preview แบบ 1:1
 
 ---

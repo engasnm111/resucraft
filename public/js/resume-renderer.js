@@ -266,6 +266,19 @@ async function settleAndApplyA4AutoFit(printArea, token = null) {
                 }
             }
 
+            // Image Size calculation (supports per-template defaults and custom user sizing)
+            const templateDefaultPhotoSizes = {
+                'modern-slate': 120,
+                'tech-emerald': 105,
+                'creative-lavender': 110,
+                'ivory-minimal': 100
+            };
+            const defaultPhotoSize = templateDefaultPhotoSizes[tpl] || 110;
+            const customPhotoSize = parseInt(currentResumeData.styling?.profile_image_size, 10);
+            const photoSize = (!isNaN(customPhotoSize) && customPhotoSize >= 40 && customPhotoSize <= 250)
+                ? customPhotoSize
+                : defaultPhotoSize;
+
             // HTML variables
             let htmlContent = '';
 
@@ -367,7 +380,7 @@ async function settleAndApplyA4AutoFit(printArea, token = null) {
                                 <!-- Image -->
                                 ${isVis('profile_image') ? `
                                 <div class="text-center">
-                                    <div class="w-28 h-28 mx-auto border-4 border-slate-800 rounded-full flex items-center justify-center overflow-hidden shadow-lg">
+                                    <div class="mx-auto border-4 border-slate-800 rounded-full flex items-center justify-center overflow-hidden shadow-lg shrink-0" style="width: ${photoSize}px; height: ${photoSize}px">
                                         ${profilePicHtml}
                                     </div>
                                 </div>` : ''}
@@ -501,6 +514,12 @@ async function settleAndApplyA4AutoFit(printArea, token = null) {
                         <div class="max-w-full">
                             <!-- Header (Centered) -->
                             <div class="text-center" style="margin-bottom: ${gaps.mainSection}px">
+                                ${isVis('profile_image') && currentResumeData.profile_image ? `
+                                <div class="mb-3 flex justify-center">
+                                    <div class="rounded-full overflow-hidden border-2 border-slate-300 shadow-sm shrink-0" style="width: ${photoSize}px; height: ${photoSize}px">
+                                        ${profilePicHtml}
+                                    </div>
+                                </div>` : ''}
                                 <h1 class="font-bold tracking-tight text-slate-900 break-words" style="font-family: 'Playfair Display', serif; font-size: ${sizes.name}px">${name}</h1>
                                 ${isVis('job_title') && jobTitle ? `<p class="font-semibold tracking-widest uppercase mt-2 text-slate-500 break-words" style="letter-spacing: 0.15em; color: ${primaryColor}; font-size: ${sizes.title}px">${jobTitle}</p>` : ''}
                                 
@@ -631,7 +650,7 @@ async function settleAndApplyA4AutoFit(printArea, token = null) {
                                     </div>
                                 </div>
                                 ${isVis('profile_image') ? `
-                                <div class="w-20 h-20 border-2 border-slate-800 rounded-full overflow-hidden shrink-0 shadow-lg relative z-10">
+                                <div class="border-2 border-slate-800 rounded-full overflow-hidden shrink-0 shadow-lg relative z-10" style="width: ${photoSize}px; height: ${photoSize}px">
                                     ${profilePicHtml}
                                 </div>` : ''}
                             </div>
@@ -755,7 +774,7 @@ async function settleAndApplyA4AutoFit(printArea, token = null) {
                                 <!-- Photo & Title -->
                                 <div class="text-center max-w-full">
                                     ${isVis('profile_image') ? `
-                                    <div class="w-24 h-24 mx-auto rounded-full ring-4 ring-offset-2 overflow-hidden shadow-md" style="ring-color: ${primaryColor}">
+                                    <div class="mx-auto rounded-full ring-4 ring-offset-2 overflow-hidden shadow-md shrink-0" style="width: ${photoSize}px; height: ${photoSize}px; ring-color: ${primaryColor}">
                                         ${profilePicHtml}
                                     </div>` : ''}
                                     <h2 class="font-bold text-slate-900 mt-4 leading-tight break-words" style="font-size: ${sizes.name}px">${name}</h2>

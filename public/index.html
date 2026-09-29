@@ -29,7 +29,7 @@
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <!-- Shared Resume Renderer -->
-    <script src="js/resume-renderer.js?v=4"></script>
+    <script src="js/resume-renderer.js?v=5"></script>
     <!-- html2pdf & html2canvas & jsPDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -288,7 +288,7 @@
                     
                     <!-- Profile Picture Upload -->
                     <div class="flex items-center gap-5 bg-slate-950 p-4 rounded-xl border border-gray-800">
-                        <div class="relative group">
+                        <div class="relative group shrink-0">
                             <div id="editor-profile-preview" class="w-24 h-24 bg-slate-800 rounded-full border-4 border-gray-700 flex items-center justify-center text-gray-400 font-bold text-xl overflow-hidden shadow-inner">
                                 <span id="initials-placeholder">AN</span>
                             </div>
@@ -297,7 +297,7 @@
                             </label>
                             <input type="file" id="profile-upload" accept="image/*" class="hidden" onchange="uploadProfileImage(event)">
                         </div>
-                        <div class="space-y-1">
+                        <div class="space-y-2 flex-grow min-w-0">
                             <div class="flex items-center gap-3">
                                 <h4 class="text-sm font-semibold text-gray-200">รูปภาพโปรไฟล์</h4>
                                 <button onclick="toggleVisibility('profile_image')" id="btn-vis-profile_image" class="text-xs text-emerald-400 hover:text-emerald-300 flex items-center gap-1 transition" title="แสดง/ซ่อนในเรซูเม่">
@@ -305,12 +305,35 @@
                                 </button>
                             </div>
                             <p class="text-xs text-gray-500">รองรับ JPG, PNG, WEBP (ขนาดไม่เกิน 5MB)</p>
-                            <button onclick="document.getElementById('profile-upload').click()" class="bg-emerald-600/10 hover:bg-emerald-600/20 text-emerald-400 text-xs px-3 py-1.5 rounded border border-emerald-500/20 font-medium transition mt-1">
-                                อัปโหลดรูปภาพ
-                            </button>
-                            <button onclick="removeProfileImage()" class="text-rose-400 text-xs hover:text-rose-300 ml-3 font-medium transition">
-                                ลบรูปภาพ
-                            </button>
+                            <div class="flex items-center gap-3 pt-0.5">
+                                <button onclick="document.getElementById('profile-upload').click()" class="bg-emerald-600/10 hover:bg-emerald-600/20 text-emerald-400 text-xs px-3 py-1.5 rounded border border-emerald-500/20 font-medium transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-upload"></i>
+                                    <span>อัปโหลดรูปภาพ</span>
+                                </button>
+                                <button onclick="removeProfileImage()" class="text-rose-400 text-xs hover:text-rose-300 font-medium transition flex items-center gap-1">
+                                    <i class="fa-solid fa-trash"></i>
+                                    <span>ลบรูปภาพ</span>
+                                </button>
+                            </div>
+                            <!-- Image Size Adjuster Controls -->
+                            <div class="flex items-center gap-3 pt-2 border-t border-gray-800/80">
+                                <span class="text-xs text-gray-400 font-medium flex items-center gap-1.5">
+                                    <i class="fa-solid fa-up-right-and-down-left-from-center text-[10px] text-gray-500"></i>
+                                    <span>ปรับขนาดรูป:</span>
+                                </span>
+                                <div class="flex items-center bg-slate-900 border border-gray-700 rounded-lg p-0.5 shadow-inner">
+                                    <button onclick="changeProfileImageSize(-8)" class="w-7 h-7 flex items-center justify-center text-gray-300 hover:text-white hover:bg-slate-800 rounded transition" title="ลดขนาดรูป">
+                                        <i class="fa-solid fa-minus text-xs"></i>
+                                    </button>
+                                    <span id="profile-size-display" class="w-14 text-center text-xs font-semibold text-emerald-400 select-none">120px</span>
+                                    <button onclick="changeProfileImageSize(8)" class="w-7 h-7 flex items-center justify-center text-gray-300 hover:text-white hover:bg-slate-800 rounded transition" title="เพิ่มขนาดรูป">
+                                        <i class="fa-solid fa-plus text-xs"></i>
+                                    </button>
+                                </div>
+                                <button onclick="resetProfileImageSize()" class="text-[11px] text-gray-500 hover:text-gray-300 underline ml-1" title="คืนค่าขนาดเริ่มต้น">
+                                    รีเซ็ต
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -969,6 +992,7 @@
                 font_family: document.getElementById('field-font-family').value,
                 font_size: document.getElementById('field-font-size').value,
                 margins: document.getElementById('field-margins').value,
+                profile_image_size: currentResumeData.styling?.profile_image_size,
                 custom_sizes: currentResumeData.styling?.custom_sizes,
                 custom_gaps: currentResumeData.styling?.custom_gaps
             };
@@ -1357,6 +1381,52 @@
             saveResume(false);
         }
 
+        function getActiveProfileImageSize() {
+            if (!currentResumeData) return 120;
+            const tpl = currentResumeData.styling?.template || 'modern-slate';
+            const templateDefaultPhotoSizes = {
+                'modern-slate': 120,
+                'tech-emerald': 105,
+                'creative-lavender': 110,
+                'ivory-minimal': 100
+            };
+            const defaultSize = templateDefaultPhotoSizes[tpl] || 110;
+            const customSize = parseInt(currentResumeData.styling?.profile_image_size, 10);
+            return (!isNaN(customSize) && customSize >= 40 && customSize <= 250) ? customSize : defaultSize;
+        }
+
+        function changeProfileImageSize(amount) {
+            if (!currentResumeData) return;
+            if (!currentResumeData.styling) {
+                currentResumeData.styling = {};
+            }
+            const currentSize = getActiveProfileImageSize();
+            const newSize = Math.max(40, Math.min(250, currentSize + amount));
+            currentResumeData.styling.profile_image_size = newSize;
+            
+            updateProfileImageSizeUI();
+            renderResume();
+            triggerAutoSave();
+        }
+
+        function resetProfileImageSize() {
+            if (!currentResumeData) return;
+            if (!currentResumeData.styling) {
+                currentResumeData.styling = {};
+            }
+            delete currentResumeData.styling.profile_image_size;
+            updateProfileImageSizeUI();
+            renderResume();
+            triggerAutoSave();
+        }
+
+        function updateProfileImageSizeUI() {
+            const sizeEl = document.getElementById('profile-size-display');
+            if (sizeEl) {
+                sizeEl.textContent = `${getActiveProfileImageSize()}px`;
+            }
+        }
+
         function renderProfilePhotoPreview() {
             const previewEl = document.getElementById('editor-profile-preview');
             const file = currentResumeData.profile_image;
@@ -1368,12 +1438,14 @@
                 const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
                 previewEl.innerHTML = `<span id="initials-placeholder">${escapeHtml(initials || 'AN')}</span>`;
             }
+            updateProfileImageSizeUI();
         }
 
         // 9. Styling Configuration Updates
         function setTemplate(tplName) {
             currentResumeData.styling.template = tplName;
             setTemplateUIActive(tplName);
+            updateProfileImageSizeUI();
             renderResume();
             renderCustomFontControls();
             renderCustomGapControls();
