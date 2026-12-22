@@ -1,0 +1,128 @@
+{
+  "format": "resucraft-resume",
+  "schemaVersion": 2,
+  "exportedAt": "2026-12-23T00:00:00.000Z",
+  "resume": {
+    "id": "sample-th-nattapol",
+    "title": "ณัฐพล วงศ์สุวรรณ — Full Stack Developer",
+    "updatedAt": "2026-12-23T00:00:00.000Z",
+    "personal": {
+      "name": "ณัฐพล วงศ์สุวรรณ",
+      "jobTitle": "Senior Full Stack Developer",
+      "summary": "นักพัฒนาซอฟต์แวร์ Full Stack ที่มีประสบการณ์มากกว่า 5 ปีในการออกแบบและพัฒนาเว็บแอปพลิเคชันรองรับผู้ใช้จำนวนมาก เชี่ยวชาญ TypeScript, React, Node.js และ PostgreSQL ให้ความสำคัญกับคุณภาพโค้ด ประสิทธิภาพ และการออกแบบประสบการณ์ผู้ใช้ที่ใช้งานได้จริง",
+      "profileImage": null,
+      "contact": {
+        "phone": "080-000-0192",
+        "email": "nattapol.w@example.com",
+        "address": "กรุงเทพมหานคร ประเทศไทย",
+        "linkedin": "linkedin.com/in/nattapol-example",
+        "website": "nattapol.example.com"
+      }
+    },
+    "experience": [
+      {
+        "id": "sample-th-exp-1",
+        "jobTitle": "Senior Full Stack Developer",
+        "company": "บริษัท ไทยคลาวด์ โซลูชันส์ จำกัด (ตัวอย่าง)",
+        "period": "มิ.ย. 2023 - ปัจจุบัน",
+        "details": [
+          "ออกแบบและพัฒนาระบบจัดการงานภายในองค์กรด้วย React, TypeScript และ Tailwind CSS รองรับภาษาไทยและอังกฤษ",
+          "ปรับปรุงประสิทธิภาพการโหลดหน้าเว็บและการส่งออกเอกสาร PDF/PNG ฝั่งเบราว์เซอร์ ช่วยลดภาระเซิร์ฟเวอร์",
+          "วางมาตรฐาน CI/CD บน GitHub Actions พร้อมชุดทดสอบอัตโนมัติและระบบตรวจสอบ Type Safety"
+        ]
+      },
+      {
+        "id": "sample-th-exp-2",
+        "jobTitle": "Software Engineer",
+        "company": "บริษัท สยามดิจิทัล ลอจิสติกส์ จำกัด (ตัวอย่าง)",
+        "period": "เม.ย. 2020 - พ.ค. 2023",
+        "details": [
+          "พัฒนาระบบติดตามสถานะการขนส่งและแดชบอร์ดรายงานแบบเรียลไทม์ด้วย Node.js และ MongoDB",
+          "ออกแบบ API และระบบนำเข้า/ส่งออกไฟล์ข้อมูลสำรอง JSON ที่ตรวจสอบความถูกต้องก่อนบันทึก"
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "sample-th-edu-1",
+        "degree": "วท.บ. วิทยาการคอมพิวเตอร์",
+        "institution": "มหาวิทยาลัยตัวอย่างแห่งประเทศไทย",
+        "period": "2016 - 2020",
+        "gpax": "3.56 (เกียรตินิยมอันดับ 2)"
+      }
+    ],
+    "skills": [
+      {
+        "id": "sample-th-skill-1",
+        "category": "ภาษาโปรแกรม",
+        "items": "TypeScript, JavaScript, Python, SQL, HTML, CSS"
+      },
+      {
+        "id": "sample-th-skill-2",
+        "category": "เฟรมเวิร์ก",
+        "items": "React, Vite, Next.js, Node.js, Express, Tailwind CSS"
+      },
+      {
+        "id": "sample-th-skill-3",
+        "category": "เครื่องมือและคลาวด์",
+        "items": "GitHub Actions, Docker, PostgreSQL, Vitest, Figma"
+      }
+    ],
+    "projects": [
+      {
+        "id": "sample-th-proj-1",
+        "name": "ResuCraft Resume Studio",
+        "role": "ผู้พัฒนา",
+        "period": "2026",
+        "url": "github.com/example/resucraft",
+        "description": "เว็บสร้างเรซูเม่ A4 ที่ทำงานบนเบราว์เซอร์ 100% ไม่เก็บฐานข้อมูล พร้อมส่งออก PNG/PDF และไฟล์สำรอง .resume.json"
+      }
+    ],
+    "certifications": [
+      {
+        "id": "sample-th-cert-1",
+        "name": "Web Accessibility & Performance Specialist",
+        "issuer": "Thai Web Guild (Example)",
+        "year": "2024"
+      }
+    ],
+    "languages": [
+      {
+        "id": "sample-th-lang-1",
+        "name": "ภาษาไทย",
+        "proficiency": "ภาษาแม่"
+      },
+      {
+        "id": "sample-th-lang-2",
+        "name": "ภาษาอังกฤษ",
+        "proficiency": "ระดับดี (สื่อสารและอ่านเขียนเอกสารเทคนิค)"
+      }
+    ],
+    "visibility": {
+      "profileImage": true,
+      "jobTitle": true,
+      "summary": true,
+      "phone": true,
+      "email": true,
+      "address": true,
+      "linkedin": true,
+      "website": true,
+      "experience": true,
+      "education": true,
+      "skills": true,
+      "projects": true,
+      "certifications": true,
+      "languages": true
+    },
+    "styling": {
+      "template": "tech-emerald",
+      "primaryColor": "#10b981",
+      "fontFamily": "Prompt",
+      "fontSize": "medium",
+      "margins": "normal",
+      "sectionLanguage": "th",
+      "customSizes": {},
+      "customGaps": {}
+    }
+  }
+}
