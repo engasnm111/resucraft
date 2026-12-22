@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import sampleEnJson from '../../docs/samples/sample-en.resume.json';
+import sampleThJson from '../../docs/samples/sample-th.resume.json';
 import { createSampleEnglishResume } from '../data/presets';
 import { createResumeBundle, parseResumeJson } from '../utils/importExport';
 
@@ -91,5 +93,24 @@ describe('resume schema & import/export', () => {
     expect(result.resume.styling.sectionLanguage).toBe('th');
     expect(result.resume.styling.profileImageSize).toBe(130);
     expect(result.resume.experience[0]?.id).toBeTruthy();
+  });
+
+  it('validates checked-in sample .resume.json files from docs/samples/', () => {
+    const samples = [
+      { label: 'docs/samples/sample-en.resume.json', data: sampleEnJson },
+      { label: 'docs/samples/sample-th.resume.json', data: sampleThJson },
+    ];
+    for (const sample of samples) {
+      const result = parseResumeJson(JSON.stringify(sample.data));
+      expect(result.ok, `Expected ${sample.label} to parse cleanly`).toBe(true);
+      if (!result.ok) return;
+      expect(result.migratedFromV1).toBe(false);
+      expect(result.resume.experience.length).toBeGreaterThan(0);
+      expect(result.resume.education.length).toBeGreaterThan(0);
+      expect(result.resume.skills.length).toBeGreaterThan(0);
+      expect(result.resume.projects.length).toBeGreaterThan(0);
+      expect(result.resume.certifications.length).toBeGreaterThan(0);
+      expect(result.resume.languages.length).toBeGreaterThan(0);
+    }
   });
 });

@@ -1,0 +1,129 @@
+{
+  "format": "resucraft-resume",
+  "schemaVersion": 2,
+  "exportedAt": "2026-12-23T00:00:00.000Z",
+  "resume": {
+    "id": "sample-en-alex-rivera",
+    "title": "Alex Rivera — Product Engineer",
+    "updatedAt": "2026-12-23T00:00:00.000Z",
+    "personal": {
+      "name": "Alex Rivera",
+      "jobTitle": "Senior Product Engineer",
+      "summary": "Product-focused software engineer with 6+ years building accessible, high-throughput web applications in TypeScript, React, and Go. Experienced in leading frontend architecture, designing local-first tools, and shipping measurable performance improvements across B2B developer platforms.",
+      "profileImage": null,
+      "contact": {
+        "phone": "+1 (555) 014-8920",
+        "email": "alex.rivera@example.com",
+        "address": "San Francisco, CA",
+        "linkedin": "linkedin.com/in/alex-rivera-example",
+        "website": "alexrivera.example.com"
+      }
+    },
+    "experience": [
+      {
+        "id": "sample-en-exp-1",
+        "jobTitle": "Senior Product Engineer",
+        "company": "Northwind Cloud Tools",
+        "period": "May 2023 - Present",
+        "details": [
+          "Architected a real-time workspace canvas in React 19 and TypeScript used daily by engineering teams.",
+          "Reduced initial bundle payload by 42% by introducing route-level code splitting and removing legacy chart dependencies.",
+          "Mentored four engineers on schema-driven validation, automated testing with Vitest, and accessible UI semantics."
+        ]
+      },
+      {
+        "id": "sample-en-exp-2",
+        "jobTitle": "Full Stack Software Engineer",
+        "company": "Harbor Logistics Systems",
+        "period": "Mar 2020 - Apr 2023",
+        "details": [
+          "Built fleet scheduling dashboards and REST APIs with Node.js, PostgreSQL, and Tailwind CSS.",
+          "Designed offline-capable dispatch forms with JSON snapshot import/export for field operations.",
+          "Automated CI/CD pipelines on GitHub Actions with strict linting, typechecking, and regression suites."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "sample-en-edu-1",
+        "degree": "B.Sc. in Computer Science",
+        "institution": "Pacific State University",
+        "period": "2016 - 2020",
+        "gpax": "3.74 (Cum Laude)"
+      }
+    ],
+    "skills": [
+      {
+        "id": "sample-en-skill-1",
+        "category": "Languages",
+        "items": "TypeScript, JavaScript, Go, SQL, HTML, CSS"
+      },
+      {
+        "id": "sample-en-skill-2",
+        "category": "Frameworks",
+        "items": "React, Vite, Next.js, Tailwind CSS, Node.js, Express"
+      },
+      {
+        "id": "sample-en-skill-3",
+        "category": "Tooling & Cloud",
+        "items": "GitHub Actions, Docker, PostgreSQL, Vitest, Playwright"
+      }
+    ],
+    "projects": [
+      {
+        "id": "sample-en-proj-1",
+        "name": "ResuCraft Studio",
+        "role": "Creator",
+        "period": "2026",
+        "url": "github.com/example/resucraft",
+        "description": "Local-first A4 resume builder featuring Zod schema validation, 6 templates, and client-side PNG/PDF export."
+      }
+    ],
+    "certifications": [
+      {
+        "id": "sample-en-cert-1",
+        "name": "Certified Cloud Developer Associate",
+        "issuer": "Open Cloud Institute",
+        "year": "2024"
+      }
+    ],
+    "languages": [
+      {
+        "id": "sample-en-lang-1",
+        "name": "English",
+        "proficiency": "Native"
+      },
+      {
+        "id": "sample-en-lang-2",
+        "name": "Spanish",
+        "proficiency": "Conversational"
+      }
+    ],
+    "visibility": {
+      "profileImage": true,
+      "jobTitle": true,
+      "summary": true,
+      "phone": true,
+      "email": true,
+      "address": true,
+      "linkedin": true,
+      "website": true,
+      "experience": true,
+      "education": true,
+      "skills": true,
+      "projects": true,
+      "certifications": true,
+      "languages": true
+    },
+    "styling": {
+      "template": "modern-slate",
+      "primaryColor": "#10b981",
+      "fontFamily": "Inter",
+      "fontSize": "medium",
+      "margins": "normal",
+      "sectionLanguage": "en",
+      "customSizes": {},
+      "customGaps": {}
+    }
+  }
+}
