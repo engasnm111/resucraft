@@ -1,132 +1,179 @@
-# 📄 Antigravity Resume Builder
+**English** | [ภาษาไทย](./README.th.md)
 
-ระบบสร้างและอัปเดตเรซูเม่แบบเรียลไทม์ (Real-time Online Resume Builder) ที่ออกแบบมาเพื่อความแม่นยำระดับพิกเซล (**Pixel-Perfect A4**) พร้อมระบบส่งออกไฟล์ **PDF (A4)** และ **รูปภาพ PNG คมชัดสูง (2x DPI Scale)** ผ่านเอนจินเรนเดอร์ฝั่งเซิร์ฟเวอร์ด้วย Puppeteer (Headless Chrome) และรองรับภาษาไทย/Unicode แบบ 100%
+<p align="center">
+  <img src="./docs/assets/resucraft-banner.svg" alt="ResuCraft — Privacy-First A4 Resume Studio" width="100%" />
+</p>
 
----
+<h1 align="center">ResuCraft</h1>
 
-## ✨ จุดเด่นและฟีเจอร์หลัก (Key Features)
+<p align="center">
+  Privacy-first, client-side A4 resume studio with live preview, 6 modern templates, bilingual EN/TH support, portable <code>.resume.json</code> files, and high-DPI PNG &amp; PDF export.
+</p>
 
-*   **A4 Auto-Fit Engine**: คำนวณและปรับขนาดฟอนต์/ระยะห่างโดยอัตโนมัติบนผืนผ้าใบ A4 (794×1123 px) ทำให้เนื้อหาทุกส่วนพอดีหน้ากระดาษเสมอ ไม่ล้น และไม่ถูกตัดตก
-*   **รองรับภาษาไทยและ Unicode เต็มรูปแบบ**: ส่งออกชื่อไฟล์ภาษาไทย (เช่น `มีน.pdf`, `มีน.png`) ได้ถูกต้องตามมาตรฐาน RFC 5987 / RFC 6266 ปราศจากปัญหา Invalid Character Header Error (500)
-*   **Responsive Workspace Layout**: ป้องกันแถบเมนูแท็บ (Tabs Header) และทูลบาร์ถูกบีบอัดหรือโดนบัง (`shrink-0` & `min-h-0` flexbox fix) แม้เปิดใช้งานในหน้าจอขนาดเล็กหรือขณะเปิด DevTools
-*   **Dynamic Customization & Multiple Templates**:
-    *   เลือกเทมเพลตเรซูเม่ยอดนิยม (Modern Slate, Ivory Minimalist, Tech Emerald, Creative Lavender)
-    *   ปรับเปลี่ยนสี Accent Color, ขอบกระดาษ (Margins), ขนาดตัวอักษร และเลือกฟอนต์สวยงามทั้งไทยและสากล เช่น Prompt, Sarabun, Noto Sans Thai, Inter, Lora, Playfair Display
-*   **ระบบจัดการโปรไฟล์เรซูเม่ (Resume Management API)**: สร้างใหม่, บันทึกอัตโนมัติ (Auto-save), เปลี่ยนชื่อ, คัดลอก (Duplicate) พร้อมโคลนรูปโปรไฟล์ และลบเรซูเม่
-*   **อัปโหลดและปรับขนาดรูปภาพโปรไฟล์ (Adjustable Profile Picture)**:
-    *   อัปโหลดรูปภาพผ่าน Multer รองรับ JPG, PNG, GIF, WEBP สูงสุด 5 MB
-    *   มีปุ่ม **เพิ่ม (+) / ลด (-) ขนาดรูปภาพ** พร้อมแสดงขนาดพิกเซลแบบเรียลไทม์ และปุ่มรีเซ็ตค่าเริ่มต้น ช่วยแก้ปัญหารูปขนาดเล็กเกินไปในเทมเพลตต่างๆ
-*   **Server-Side Export Engine**: เรนเดอร์เอกสารผ่าน Headless Chrome ฝั่งเซิร์ฟเวอร์ ให้ผลลัพธ์ไฟล์ PDF และ PNG ตรงกับหน้าจอ Live Preview แบบ 1:1
-
----
-
-## 🛠️ เทคโนโลยีที่ใช้ (Tech Stack)
-
-### Frontend
-*   **HTML5 & Vanilla JavaScript**: สถาปัตยกรรมไร้เฟรมเวิร์ก โหลดเร็ว ทำงานแบบเรียลไทม์
-*   **Tailwind CSS**: ตกแต่ง UI ทันสมัย สไตล์ Dark Theme
-*   **FontAwesome Icons**: ไอคอนสำหรับส่วนต่างๆ ของเรซูเม่
-*   **SweetAlert2**: กล่องแจ้งเตือนและการยืนยันที่สวยงาม
-
-### Backend
-*   **Node.js & Express**: เซิร์ฟเวอร์ API สถาปัตยกรรม RESTful
-*   **Puppeteer**: ควบคุม Headless Chrome สำหรับพิมพ์ PDF และถ่ายภาพ PNG ความละเอียดสูง
-*   **Multer**: มิดเดิลแวร์สำหรับรับและตรวจสอบไฟล์รูปภาพ
-*   **SQLite3**: ฐานข้อมูลแบบไฟล์สำหรับบันทึกเรซูเม่
+<p align="center">
+  <a href="https://engasnm111.github.io/resucraft/"><strong>Live App on GitHub Pages</strong></a>
+  ·
+  <a href="https://github.com/engasnm111/resucraft/actions/workflows/ci.yml">CI Status</a>
+  ·
+  <a href="https://github.com/engasnm111/resucraft/actions/workflows/deploy.yml">Pages Deployment</a>
+</p>
 
 ---
 
-## ⚙️ การติดตั้งและการตั้งค่า (Setup & Installation)
+## Why ResuCraft
 
-### 1. ความต้องการของระบบ (Prerequisites)
-*   **Node.js** (เวอร์ชัน 18 ขึ้นไป แนะนำ v20 หรือ v24)
-*   **Google Chrome / Chromium**: แนะนำให้ติดตั้ง Google Chrome หรือ Microsoft Edge ในเครื่องเพื่อความเร็วในการเรนเดอร์ (หากไม่มี ระบบจะใช้ Chromium ภายใน Puppeteer)
+- **Zero database, zero server uploads:** Every draft stays inside your browser's `localStorage`. Nothing is transmitted to a backend server.
+- **Portable `.resume.json` backup files:** Save your entire resume (including your compressed profile photo, custom font sizes, and spacing) as a single JSON file. Import it anytime on any device, or drag and drop it onto the studio window. Legacy v1 resume JSON exports migrate automatically.
+- **Multi-resume workspace:** Keep multiple tailored versions locally (create from blank or EN/TH sample presets, rename, duplicate, delete, or clear all browser data).
+- **Exact A4 auto-fit engine:** Real-time `794 × 1123 px` canvas scales content cleanly to fit a single A4 sheet without clipping.
+- **Dual-mode client-side export:**
+  - **PNG (3x DPI):** Crisp `2382 × 3369 px` image rendered via `modern-screenshot` with Thai/English web fonts intact.
+  - **PDF (1-click download):** High-resolution A4 PDF generated directly in the browser via `jsPDF`.
+  - **Print / Vector PDF:** Precision `@media print` stylesheet that preserves auto-fit scaling for selectable, ATS-readable text PDFs via the browser print dialog.
+- **Bilingual EN / TH & Dual Themes:** Toggle editor UI language (English / Thai), resume section heading language (English / Thai), and Dark / Light studio themes independently.
+- **XSS-safe React rendering:** All templates render via React JSX with Zod v4 boundary validation on every imported file.
 
-### 2. ติดตั้ง Dependencies
-เปิดเทอร์มินัลในโฟลเดอร์โปรเจกต์แล้วรันคำสั่ง:
+---
+
+## Templates
+
+| Template | Layout | Best For |
+| --- | --- | --- |
+| **Modern Slate** | Dark 1/3 sidebar + white 2/3 main canvas | Software, product, and general corporate roles |
+| **Ivory Minimalist** | Centered serif header on warm `#FAFAF9` paper | Academic, legal, consulting, and executive roles |
+| **Tech Emerald** | Dark header banner, timeline history, skill pills | Engineering, DevOps, and technical leads |
+| **Creative Lavender** | Accent top rule, ringed avatar rail, 2-column skills | Design, marketing, and creative portfolios |
+| **ATS Classic** | Linear single-column high-contrast layout | ATS-sensitive applications and strict HR portals |
+| **Executive Grid** | Top accent header + balanced 2/3 & 1/3 rail | Senior leadership and multi-section CVs |
+
+Every template supports optional **Projects**, **Certifications**, and **Languages** sections, per-field visibility toggles, 6 Google Fonts (`Prompt`, `Sarabun`, `Noto Sans Thai`, `Inter`, `Lora`, `Playfair Display`), custom accent colors, profile photo resizing (`40–250 px`), and fine-grained font size and spacing overrides.
+
+---
+
+## Tech Stack
+
+- **UI & Build:** React 19, TypeScript (strict), Vite 8, Tailwind CSS v4, Lucide Icons
+- **State & Validation:** Zustand (`localStorage` persistence with quota handling), Zod v4
+- **Export:** `modern-screenshot`, `jsPDF`, native A4 print CSS
+- **Quality & CI/CD:** Vitest, Testing Library (`jsdom`), ESLint, GitHub Actions, GitHub Pages
+
+---
+
+## Portable `.resume.json` Format
+
+Exports wrap your resume in a versioned bundle so future schema upgrades stay backward-compatible:
+
+```json
+{
+  "format": "resucraft-resume",
+  "schemaVersion": 2,
+  "exportedAt": "2026-12-23T00:00:00.000Z",
+  "resume": {
+    "id": "...",
+    "title": "Frontend Engineer CV",
+    "personal": { "name": "...", "jobTitle": "...", "profileImage": "data:image/webp;base64,...", "contact": {} },
+    "experience": [],
+    "education": [],
+    "skills": [],
+    "projects": [],
+    "certifications": [],
+    "languages": [],
+    "visibility": {},
+    "styling": {}
+  }
+}
+```
+
+Profile photos are resized client-side (max `512 × 512 px`, WebP/JPEG DataURL) before saving so exported `.resume.json` files remain compact and self-contained.
+
+---
+
+## Local Development
+
+### Prerequisites
+
+- Node.js 22+ (Node 20+ supported)
+- npm 10+
+
+### Commands
+
 ```bash
 npm install
-```
-
-### 3. กำหนดค่า Environment Variables (.env)
-คัดลอกไฟล์ `.env.example` เป็น `.env`:
-```bash
-cp .env.example .env
-# สำหรับ Windows PowerShell:
-# Copy-Item .env.example .env
-```
-
-แก้ไขค่าในไฟล์ `.env` ตามต้องการ:
-```env
-# พอร์ตของเซิร์ฟเวอร์ (ค่าเริ่มต้น: 3000)
-PORT=3000
-
-# พาร์ทของฐานข้อมูล SQLite (ไม่ระบุจะใช้ ./resume_builder.db)
-DATABASE_PATH=./resume_builder.db
-
-# ระบุ Path ไปยัง Chrome หรือ Chromium executable (ตัวเลือกเสริม)
-# หากไม่ระบุ ระบบจะค้นหา Path มาตรฐานบน Windows/Linux/macOS ให้อัตโนมัติ
-# ตัวอย่างสำหรับ Windows:
-PUPPETEER_EXECUTABLE_PATH=C:\Program Files\Google\Chrome\Application\chrome.exe
-# ตัวอย่างสำหรับ Linux / Docker:
-# PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
-```
-
-### 4. รันเซิร์ฟเวอร์ (Run Server)
-```bash
-# เริ่มต้นเซิร์ฟเวอร์
-npm start
-
-# หรือโหมด Development
 npm run dev
 ```
-เข้าใช้งานผ่านเว็บเบราว์เซอร์ที่: **[http://localhost:3000](http://localhost:3000)**
 
----
+Open `http://localhost:5173`.
 
-## 🌐 รายการ API Endpoints
+### Verification & Production Build
 
-| Method | Endpoint | Description | Query / Body |
-|---|---|---|---|
-| **GET** | `/api/resumes` | ดึงรายชื่อเรซูเม่ทั้งหมด | - |
-| **GET** | `/api/resumes/:id` | ดึงข้อมูลเรซูเม่แบบละเอียดตาม ID | `id`: หมายเลขเรซูเม่ |
-| **POST** | `/api/resumes` | สร้างหรืออัปเดตข้อมูลเรซูเม่ | `{ id?, title, resume_data, profile_image? }` |
-| **DELETE** | `/api/resumes/:id` | ลบเรซูเม่ตาม ID | `id`: หมายเลขเรซูเม่ |
-| **POST** | `/api/resumes/:id/duplicate` | คัดลอกเรซูเม่และโคลนรูปโปรไฟล์ | `id`: หมายเลขเรซูเม่ต้นฉบับ |
-| **POST** | `/api/resumes/upload-image` | อัปโหลดรูปภาพโปรไฟล์ (Multipart Form) | `profile_image`: ไฟล์รูปภาพ (สูงสุด 5MB) |
-| **GET** | `/api/resumes/:id/export?format=pdf` | ส่งออกเรซูเม่เป็นเอกสาร **A4 PDF** | `format=pdf` (รองรับชื่อไฟล์ภาษาไทย) |
-| **GET** | `/api/resumes/:id/export?format=png` | ส่งออกเรซูเม่เป็นรูปภาพ **PNG (2x DPI)** | `format=png` (รองรับชื่อไฟล์ภาษาไทย) |
+```bash
+npm run lint
+npm run typecheck
+npm run test
+npm run build
+```
 
----
+To test the exact GitHub Pages subpath locally:
 
-## 📂 โครงสร้างไดเรกทอรี (Project Structure)
+```bash
+# macOS / Linux
+VITE_BASE_PATH=/resucraft/ npm run build
+npm run preview
 
-```text
-resume/
-├── .env.example            # ตัวอย่างการกำหนดค่า Environment Variables
-├── .gitignore              # การตั้งค่าไม่นำไฟล์ชั่วคราวและ .env ขึ้น Git
-├── package.json            # กำหนด Scripts และ Dependencies ของโปรเจกต์
-├── README.md               # เอกสารคู่มือการติดตั้งและการใช้งาน
-├── resume_builder.db       # ไฟล์ฐานข้อมูล SQLite3
-├── server.js               # เซิร์ฟเวอร์ Express, การเชื่อมต่อ DB และ Puppeteer Export
-├── public/                 # ไฟล์ Static Client-Side ทั้งหมด
-│   ├── index.html          # หน้าจอ Workspace หลักและฟอร์มแก้ไขเรซูเม่
-│   ├── export-preview.html # หน้าเว็บเฉพาะสำหรับ Puppeteer เรนเดอร์เพื่อ Export
-│   ├── js/
-│   │   └── resume-renderer.js # เอนจินคำนวณ A4 Auto-fit และจัดวาง Layout
-│   └── uploads/            # ที่จัดเก็บรูปภาพโปรไฟล์ที่อัปโหลด
+# Windows PowerShell
+$env:VITE_BASE_PATH="/resucraft/"; npm run build; npm run preview
 ```
 
 ---
 
-## ☁️ การเชื่อมต่อคลาวด์และ Docker Microservice (Optional)
+## Project Structure
 
-หากต้องการนำไปรันบนระบบ Cloud / Docker หรือใช้งานร่วมกับ Microservice ภายนอก (เช่น [engasnm111/pdf-converter](https://huggingface.co/spaces/engasnm111/pdf-converter)):
-*   ติดตั้ง Chromium ใน Container (`apt-get install -y chromium`)
-*   ตั้งค่า `PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium` ใน Environment Variables
-*   เซิร์ฟเวอร์จะเรียกใช้ Chromium ของระบบปฏิบัติการโดยอัตโนมัติ
+```text
+resucraft/
+├── .github/workflows/
+│   ├── ci.yml                 # Lint, typecheck, test, build on dev/main & PRs
+│   └── deploy.yml             # Automated GitHub Pages build & deploy on main
+├── docs/assets/
+│   └── resucraft-banner.svg   # Vector banner for EN/TH documentation
+├── public/
+│   └── favicon.svg            # ResuCraft geometric SVG emblem
+├── src/
+│   ├── components/
+│   │   ├── editor/            # General, Contact, Experience, Education, Skills, Extras, Design tabs
+│   │   ├── ui/                # Accessible Modal & ToastProvider
+│   │   ├── BrandLogo.tsx      # Reusable SVG logo mark & wordmark
+│   │   ├── EditorPanel.tsx
+│   │   ├── Navbar.tsx
+│   │   └── PreviewPanel.tsx
+│   ├── data/presets.ts        # Fictional EN/TH starter samples & blank factory
+│   ├── hooks/useA4AutoFit.ts  # Iterative 794×1123 A4 auto-fit engine
+│   ├── i18n/translations.ts   # EN/TH UI dictionary & resume section headings
+│   ├── schemas/resumeSchema.ts# Single-source Zod v4 schemas & inferred types
+│   ├── store/useResumeStore.ts# Multi-resume Zustand store + safe localStorage
+│   ├── styles/                # Tailwind v4 theme tokens & A4 print stylesheet
+│   ├── templates/             # 6 XSS-safe React templates & shared defaults
+│   ├── utils/                 # Export (PNG/PDF), image compression, filename, JSON import/export
+│   └── __tests__/             # Vitest + Testing Library unit & template specs
+├── README.md                  # English documentation
+├── README.th.md               # Thai documentation
+├── index.html
+└── vite.config.ts
+```
 
 ---
 
-## 📄 License
+## CI/CD & GitHub Pages Workflow
+
+1. All development happens on the `dev` branch.
+2. Pushing `dev` or opening a Pull Request to `main` triggers **CI** (`lint`, `typecheck`, `test`, `build`).
+3. Merging into `main` triggers **Deploy to GitHub Pages**, building with `VITE_BASE_PATH=/resucraft/` and publishing the static `dist/` artifact to **`https://engasnm111.github.io/resucraft/`**.
+
+---
+
+## Privacy Note
+
+Starter samples use fictional contact information. Your edits and uploaded photos never leave your browser unless you explicitly export a file.
+
+## License
+
 MIT License
