@@ -293,14 +293,14 @@ export function CreativeLavenderTemplate({
                   <div key={proj.id} className="min-w-0">
                     <div className="flex items-baseline justify-between gap-2">
                       <span
-                        className="font-bold text-slate-800"
+                        className="flex-1 min-w-0 leading-snug font-bold text-slate-800"
                         style={{ fontSize: `${sizes.expTitle - 1}px` }}
                       >
                         {proj.name}
                       </span>
                       {proj.period && (
                         <span
-                          className="text-slate-500 font-medium whitespace-nowrap"
+                          className="shrink-0 text-slate-500 font-medium whitespace-nowrap"
                           style={{ fontSize: `${sizes.expPeriod}px` }}
                         >
                           {proj.period}

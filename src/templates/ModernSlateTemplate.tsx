@@ -302,7 +302,7 @@ export function ModernSlateTemplate({
               {resume.projects.map((proj) => (
                 <article key={proj.id} className="min-w-0">
                   <div className="flex items-baseline justify-between gap-2">
-                    <div className="min-w-0">
+                    <div className="flex-1 min-w-0 leading-snug">
                       <span
                         className="font-bold text-slate-900"
                         style={{ fontSize: `${sizes.expTitle - 1}px` }}
