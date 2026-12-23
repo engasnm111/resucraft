@@ -194,6 +194,7 @@ export function PreviewPanel({ resume, t }: PreviewPanelProps) {
         className="flex-1 min-h-0 overflow-auto p-4 sm:p-6 flex justify-center items-start"
       >
         <div
+          className="print-zoom-frame"
           style={{
             width: `${Math.round(A4_WIDTH_PX * zoom)}px`,
             height: `${Math.round(A4_HEIGHT_PX * zoom)}px`,
