@@ -1,31 +1,66 @@
-import { useEffect, useState, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 
 export const A4_WIDTH_PX = 794;
 export const A4_HEIGHT_PX = 1123;
+export const MIN_FIT_SCALE = 0.4;
 
-function computeAndApplyFit(pageEl: HTMLElement, innerEl: HTMLElement): number {
+export function solveFitScale(
+  measureHeight: (scale: number) => number,
+  targetHeight = A4_HEIGHT_PX,
+): number {
+  if (measureHeight(1) <= targetHeight) {
+    return 1;
+  }
+
+  // Reserve 1px for subpixel rounding when scaling down so bottom edges never clip.
+  const safeTarget = targetHeight - 1;
+  if (measureHeight(MIN_FIT_SCALE) * MIN_FIT_SCALE > safeTarget) {
+    return MIN_FIT_SCALE;
+  }
+
+  let low = MIN_FIT_SCALE;
+  let high = 1;
+  for (let i = 0; i < 14; i++) {
+    const mid = (low + high) / 2;
+    if (measureHeight(mid) * mid <= safeTarget) {
+      low = mid;
+    } else {
+      high = mid;
+    }
+  }
+
+  let best = Math.max(MIN_FIT_SCALE, Math.min(1, Math.floor(low * 10000) / 10000));
+
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const measured = measureHeight(best);
+    if (measured * best <= targetHeight) {
+      break;
+    }
+    const next = Math.max(MIN_FIT_SCALE, Math.floor((safeTarget / measured) * 10000) / 10000);
+    if (next >= best) {
+      best = Math.max(MIN_FIT_SCALE, Math.floor((best - 0.001) * 10000) / 10000);
+    } else {
+      best = next;
+    }
+  }
+
+  return best;
+}
+
+export function computeAndApplyFit(pageEl: HTMLElement, innerEl: HTMLElement): number {
   innerEl.style.transform = 'none';
   innerEl.style.transformOrigin = 'top left';
   innerEl.style.height = 'auto';
   innerEl.style.minHeight = '0';
 
-  let scale = 1;
-  for (let i = 0; i < 8; i++) {
-    innerEl.style.width = `${A4_WIDTH_PX / scale}px`;
-    const naturalHeight = innerEl.scrollHeight;
-    if (naturalHeight <= A4_HEIGHT_PX) {
-      scale = 1;
-      break;
-    }
-    const nextScale = A4_HEIGHT_PX / naturalHeight;
-    if (Math.abs(nextScale - scale) < 0.0005) {
-      scale = nextScale;
-      break;
-    }
-    scale = nextScale;
-  }
+  const measureHeight = (candidateScale: number): number => {
+    innerEl.style.width = `${A4_WIDTH_PX / candidateScale}px`;
+    const firstChild = innerEl.firstElementChild;
+    const childHeight = firstChild instanceof HTMLElement ? firstChild.scrollHeight : 0;
+    return Math.max(innerEl.scrollHeight, innerEl.offsetHeight, childHeight);
+  };
 
-  const clampedScale = Math.max(0.4, Math.min(1, scale));
+  const clampedScale = solveFitScale(measureHeight, A4_HEIGHT_PX);
   innerEl.dataset.fitScale = String(clampedScale);
   pageEl.style.setProperty('--a4-fit-scale', String(clampedScale));
 
@@ -33,7 +68,7 @@ function computeAndApplyFit(pageEl: HTMLElement, innerEl: HTMLElement): number {
     innerEl.style.transform = `scale(${clampedScale})`;
     innerEl.style.width = `${A4_WIDTH_PX / clampedScale}px`;
     innerEl.style.height = 'auto';
-    innerEl.style.minHeight = '0';
+    innerEl.style.minHeight = `${Math.ceil(A4_HEIGHT_PX / clampedScale)}px`;
   } else {
     innerEl.style.transform = 'none';
     innerEl.style.width = `${A4_WIDTH_PX}px`;
@@ -50,17 +85,52 @@ export function useA4AutoFit(
   dependencyKey: string,
 ): number {
   const [fitScale, setFitScale] = useState(1);
+  const currentScaleRef = useRef(1);
+  const isMeasuringRef = useRef(false);
+
+  useLayoutEffect(() => {
+    const pageEl = pageRef.current;
+    const innerEl = innerRef.current;
+    if (!pageEl || !innerEl) return;
+
+    isMeasuringRef.current = true;
+    try {
+      const nextScale = computeAndApplyFit(pageEl, innerEl);
+      currentScaleRef.current = nextScale;
+      setFitScale(nextScale);
+    } finally {
+      isMeasuringRef.current = false;
+    }
+  }, [pageRef, innerRef, dependencyKey]);
 
   useEffect(() => {
     let cancelled = false;
-    let raf1 = 0;
-    let raf2 = 0;
+    let rafId = 0;
+    let observerRefits = 0;
+    const maxObserverRefits = 3;
 
-    const runFit = async () => {
-      const pageEl = pageRef.current;
-      const innerEl = innerRef.current;
-      if (!pageEl || !innerEl) return;
+    const runMeasure = () => {
+      if (cancelled || !pageRef.current || !innerRef.current) return;
+      isMeasuringRef.current = true;
+      try {
+        const nextScale = computeAndApplyFit(pageRef.current, innerRef.current);
+        currentScaleRef.current = nextScale;
+        setFitScale(nextScale);
+      } finally {
+        isMeasuringRef.current = false;
+      }
+    };
 
+    const scheduleFit = () => {
+      if (cancelled) return;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        runMeasure();
+      });
+    };
+
+    const runAfterFonts = async () => {
       if (document.fonts && document.fonts.ready) {
         try {
           await document.fonts.ready;
@@ -68,24 +138,43 @@ export function useA4AutoFit(
           // Proceed even if font readiness promise fails in test environments
         }
       }
-
-      if (cancelled) return;
-
-      raf1 = requestAnimationFrame(() => {
-        raf2 = requestAnimationFrame(() => {
-          if (cancelled || !pageRef.current || !innerRef.current) return;
-          const nextScale = computeAndApplyFit(pageRef.current, innerRef.current);
-          setFitScale(nextScale);
-        });
-      });
+      if (!cancelled) {
+        scheduleFit();
+      }
     };
 
-    void runFit();
+    void runAfterFonts();
+
+    const fonts = document.fonts;
+    const handleFontsLoaded = () => {
+      scheduleFit();
+    };
+    if (fonts && 'addEventListener' in fonts) {
+      fonts.addEventListener('loadingdone', handleFontsLoaded);
+    }
+
+    const innerEl = innerRef.current;
+    let resizeObserver: ResizeObserver | null = null;
+    if (innerEl && typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(() => {
+        if (cancelled || isMeasuringRef.current || observerRefits >= maxObserverRefits) return;
+        const currentEl = innerRef.current;
+        if (!currentEl) return;
+        if (currentEl.scrollHeight * currentScaleRef.current > A4_HEIGHT_PX + 1) {
+          observerRefits += 1;
+          scheduleFit();
+        }
+      });
+      resizeObserver.observe(innerEl);
+    }
 
     return () => {
       cancelled = true;
-      cancelAnimationFrame(raf1);
-      cancelAnimationFrame(raf2);
+      if (rafId) cancelAnimationFrame(rafId);
+      if (fonts && 'removeEventListener' in fonts) {
+        fonts.removeEventListener('loadingdone', handleFontsLoaded);
+      }
+      resizeObserver?.disconnect();
     };
   }, [pageRef, innerRef, dependencyKey]);
 

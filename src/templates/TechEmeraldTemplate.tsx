@@ -87,7 +87,7 @@ export function TechEmeraldTemplate({
         style={{ padding: `${pagePadding}px`, gap: '24px' }}
       >
         <div
-          className="w-[65.5%] shrink-0 min-w-0 flex flex-col"
+          className="flex-1 min-w-0 flex flex-col"
           style={{ gap: `${gaps.mainSection}px` }}
         >
           {visibility.summary && personal.summary && (
