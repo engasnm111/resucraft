@@ -69,7 +69,7 @@ function StudioWorkspace() {
 
   return (
     <div
-      className="min-h-screen lg:h-screen flex flex-col bg-[var(--bg-desk)] text-[var(--text-primary)] overflow-x-hidden lg:overflow-hidden"
+      className="studio-shell min-h-screen lg:h-screen flex flex-col bg-[var(--bg-desk)] text-[var(--text-primary)] overflow-x-hidden lg:overflow-hidden"
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={(e) => {
@@ -133,14 +133,14 @@ function StudioWorkspace() {
       {/* Main Split Workspace */}
       <main className="studio-main flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4 p-3 sm:p-4 lg:p-5 overflow-hidden">
         <div
-          className={`lg:col-span-5 h-[calc(100vh-148px)] lg:h-full min-h-0 ${
+          className={`no-print lg:col-span-5 h-[calc(100vh-148px)] lg:h-full min-h-0 ${
             mobileView === 'editor' ? 'block' : 'hidden lg:block'
           }`}
         >
           <EditorPanel resume={activeResume} t={t} uiLang={uiLang} />
         </div>
         <div
-          className={`lg:col-span-7 h-[calc(100vh-148px)] lg:h-full min-h-0 ${
+          className={`print-preview-slot lg:col-span-7 h-[calc(100vh-148px)] lg:h-full min-h-0 ${
             mobileView === 'preview' ? 'block' : 'hidden lg:block'
           }`}
         >
