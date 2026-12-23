@@ -5,6 +5,61 @@ import { sanitizeFilename } from './filename';
 
 const EXPORT_SCALE = 3;
 
+const FIXED_GEOMETRY_CLASSES = new Set([
+  'a4-page',
+  'a4-inner',
+  'rounded-full',
+  'h-2.5',
+  'h-2',
+  'h-[2px]',
+  'h-1.5',
+  'w-[3px]',
+  'h-[12px]',
+  'h-full',
+  'min-h-[1123px]',
+]);
+
+const FLOW_TAGS = new Set([
+  'DIV',
+  'SECTION',
+  'ARTICLE',
+  'HEADER',
+  'UL',
+  'LI',
+  'P',
+  'H1',
+  'H2',
+  'H3',
+  'H4',
+]);
+
+// modern-screenshot copies computed pixel heights onto cloned nodes.
+// When wrapped lines reflow by even 1px inside SVG foreignObject, frozen
+// block heights cause wrapped text to paint over the next sibling.
+export function relaxFrozenFlowBox(cloned: Node): void {
+  if (!(cloned instanceof HTMLElement)) return;
+  if (cloned.id === 'resume-print-area') return;
+
+  for (const className of cloned.classList) {
+    if (FIXED_GEOMETRY_CLASSES.has(className)) return;
+  }
+
+  if (FLOW_TAGS.has(cloned.tagName)) {
+    cloned.style.removeProperty('height');
+    cloned.style.removeProperty('block-size');
+    return;
+  }
+
+  if (cloned.tagName === 'SPAN') {
+    cloned.style.removeProperty('height');
+    cloned.style.removeProperty('block-size');
+    // Also release frozen widths on blockified flex-item spans so subtle
+    // web-font metric differences inside SVG foreignObject never wrap labels.
+    cloned.style.removeProperty('width');
+    cloned.style.removeProperty('inline-size');
+  }
+}
+
 async function waitForAssets(element: HTMLElement): Promise<void> {
   if (document.fonts && document.fonts.ready) {
     try {
@@ -58,9 +113,7 @@ export async function exportResumeToPng(a4Element: HTMLElement, title: string): 
       margin: '0',
       transform: 'none',
     },
-    font: {
-      preferredFormat: 'woff2',
-    },
+    onCloneEachNode: relaxFrozenFlowBox,
   });
 
   triggerDataUrlDownload(dataUrl, `${sanitizeFilename(title)}.png`);
@@ -79,9 +132,7 @@ export async function exportResumeToPdf(a4Element: HTMLElement, title: string): 
       margin: '0',
       transform: 'none',
     },
-    font: {
-      preferredFormat: 'woff2',
-    },
+    onCloneEachNode: relaxFrozenFlowBox,
   });
 
   const imgData = canvas.toDataURL('image/jpeg', 0.96);
