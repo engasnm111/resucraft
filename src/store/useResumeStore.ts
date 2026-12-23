@@ -108,6 +108,54 @@ function createInitialSamples(): { resumes: ResumeDocument[]; activeResumeId: st
   return { resumes: [en, th], activeResumeId: en.id };
 }
 
+function sanitizeLegacySampleRecord(doc: ResumeDocument): ResumeDocument {
+  const { contact } = doc.personal;
+  const isOldEnSample =
+    contact.phone === '+1 (555) 014-8920' &&
+    contact.email.endsWith('@example.com') &&
+    contact.linkedin.endsWith('-example');
+  const isOldThSample =
+    contact.phone === '080-000-0192' &&
+    contact.email.endsWith('@example.com') &&
+    contact.linkedin.endsWith('-example');
+
+  if (isOldEnSample) {
+    return {
+      ...doc,
+      title: 'Sample Candidate — Product Engineer',
+      personal: {
+        ...doc.personal,
+        name: 'Sample Candidate',
+        contact: {
+          ...contact,
+          email: 'sample.candidate@example.com',
+          linkedin: 'linkedin.com/in/sample-candidate-demo',
+          website: 'sample-candidate.example.com',
+        },
+      },
+    };
+  }
+
+  if (isOldThSample) {
+    return {
+      ...doc,
+      title: 'ตัวอย่าง นามสมมติ — Full Stack Developer',
+      personal: {
+        ...doc.personal,
+        name: 'ตัวอย่าง นามสมมติ',
+        contact: {
+          ...contact,
+          email: 'sample.th@example.com',
+          linkedin: 'linkedin.com/in/sample-th-demo',
+          website: 'sample-th.example.com',
+        },
+      },
+    };
+  }
+
+  return doc;
+}
+
 function readInitialWorkspace(): {
   resumes: ResumeDocument[];
   activeResumeId: string;
@@ -120,12 +168,13 @@ function readInitialWorkspace(): {
       if (raw) {
         const parsed = workspaceStateSchema.safeParse(JSON.parse(raw));
         if (parsed.success && parsed.data.resumes.length > 0) {
-          const exists = parsed.data.resumes.some((r) => r.id === parsed.data.activeResumeId);
+          const resumes = parsed.data.resumes.map(sanitizeLegacySampleRecord);
+          const exists = resumes.some((r) => r.id === parsed.data.activeResumeId);
           return {
-            resumes: parsed.data.resumes,
+            resumes,
             activeResumeId: exists && parsed.data.activeResumeId
               ? parsed.data.activeResumeId
-              : parsed.data.resumes[0]!.id,
+              : resumes[0]!.id,
             uiLang: parsed.data.uiLang,
             theme: parsed.data.theme,
           };

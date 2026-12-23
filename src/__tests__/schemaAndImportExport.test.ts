@@ -39,13 +39,13 @@ describe('resume schema & import/export', () => {
     const legacy = {
       title: 'Legacy Thai CV',
       resume_data: {
-        name: 'สมชาย ใจดี',
+        name: 'ผู้สมัคร ตัวอย่าง',
         job_title: 'Backend Developer',
         summary: 'Experienced API developer',
         profile_image: 'profile_123.jpg',
         contact: {
           phone: '081-000-0000',
-          email: 'somchai@example.com',
+          email: 'sample.legacy@example.com',
         },
         experience: [
           {
@@ -81,7 +81,7 @@ describe('resume schema & import/export', () => {
     if (!result.ok) return;
     expect(result.migratedFromV1).toBe(true);
     expect(result.resume.title).toBe('Legacy Thai CV');
-    expect(result.resume.personal.name).toBe('สมชาย ใจดี');
+    expect(result.resume.personal.name).toBe('ผู้สมัคร ตัวอย่าง');
     expect(result.resume.personal.jobTitle).toBe('Backend Developer');
     // Server-relative filenames cannot be resolved offline and are dropped safely
     expect(result.resume.personal.profileImage).toBeNull();

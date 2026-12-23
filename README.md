@@ -50,8 +50,8 @@ All samples below are captured directly from the live A4 preview (`794 × 1123 p
 
 Download either sample file and click **Import** (or drag and drop the file onto the ResuCraft window) to load a complete resume immediately:
 
-- **English Sample:** [docs/samples/sample-en.resume.json](./docs/samples/sample-en.resume.json) (`Alex Rivera — Senior Product Engineer`, `modern-slate`)
-- **Thai Sample:** [docs/samples/sample-th.resume.json](./docs/samples/sample-th.resume.json) (`ณัฐพล วงศ์สุวรรณ — Full Stack Developer`, `tech-emerald`)
+- **English Sample:** [docs/samples/sample-en.resume.json](./docs/samples/sample-en.resume.json) (`Sample Candidate — Senior Product Engineer`, `modern-slate`)
+- **Thai Sample:** [docs/samples/sample-th.resume.json](./docs/samples/sample-th.resume.json) (`ตัวอย่าง นามสมมติ — Full Stack Developer`, `tech-emerald`)
 
 Both files are validated in CI against the Zod v4 `resumeBundleSchema`.
 
@@ -64,20 +64,20 @@ Both files are validated in CI against the Zod v4 `resumeBundleSchema`.
   "schemaVersion": 2,
   "exportedAt": "2026-12-23T00:00:00.000Z",
   "resume": {
-    "id": "sample-en-alex-rivera",
-    "title": "Alex Rivera — Product Engineer",
+    "id": "sample-en-demo",
+    "title": "Sample Candidate — Product Engineer",
     "updatedAt": "2026-12-23T00:00:00.000Z",
     "personal": {
-      "name": "Alex Rivera",
+      "name": "Sample Candidate",
       "jobTitle": "Senior Product Engineer",
       "summary": "Product-focused software engineer with 6+ years building accessible, high-throughput web applications in TypeScript, React, and Go. Experienced in leading frontend architecture, designing local-first tools, and shipping measurable performance improvements across B2B developer platforms.",
       "profileImage": null,
       "contact": {
         "phone": "+1 (555) 014-8920",
-        "email": "alex.rivera@example.com",
+        "email": "sample.candidate@example.com",
         "address": "San Francisco, CA",
-        "linkedin": "linkedin.com/in/alex-rivera-example",
-        "website": "alexrivera.example.com"
+        "linkedin": "linkedin.com/in/sample-candidate-demo",
+        "website": "sample-candidate.example.com"
       }
     },
     "experience": [

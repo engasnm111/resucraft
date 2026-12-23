@@ -13,23 +13,23 @@ describe('useResumeStore', () => {
     const createdId = useResumeStore.getState().createResume('blank', 'Backend CV');
 
     expect(useResumeStore.getState().activeResumeId).toBe(createdId);
-    useResumeStore.getState().updatePersonalField('name', 'Taylor Morgan');
+    useResumeStore.getState().updatePersonalField('name', 'Sample Candidate A');
     useResumeStore.getState().renameResume(createdId, 'Backend Lead CV');
 
     const copyId = useResumeStore.getState().duplicateResume(createdId);
     expect(copyId).toBeTruthy();
     if (!copyId) return;
 
-    useResumeStore.getState().updatePersonalField('name', 'Jordan Lee');
+    useResumeStore.getState().updatePersonalField('name', 'Sample Candidate B');
 
     const original = useResumeStore.getState().resumes.find((r) => r.id === createdId);
     const copy = useResumeStore.getState().resumes.find((r) => r.id === copyId);
     const seed = useResumeStore.getState().resumes.find((r) => r.id === initialId);
 
     expect(original?.title).toBe('Backend Lead CV');
-    expect(original?.personal.name).toBe('Taylor Morgan');
-    expect(copy?.personal.name).toBe('Jordan Lee');
-    expect(seed?.personal.name).not.toBe('Taylor Morgan');
+    expect(original?.personal.name).toBe('Sample Candidate A');
+    expect(copy?.personal.name).toBe('Sample Candidate B');
+    expect(seed?.personal.name).not.toBe('Sample Candidate A');
   });
 
   it('persists workspace updates to localStorage', () => {

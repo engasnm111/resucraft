@@ -3,11 +3,11 @@ import { sanitizeFilename } from '../utils/filename';
 
 describe('sanitizeFilename', () => {
   it('preserves Thai Unicode characters and replaces spaces with underscores', () => {
-    expect(sanitizeFilename('ณัฐพล วงศ์สุวรรณ')).toBe('ณัฐพล_วงศ์สุวรรณ');
+    expect(sanitizeFilename('ตัวอย่าง นามสมมติ')).toBe('ตัวอย่าง_นามสมมติ');
   });
 
   it('strips unsafe filesystem characters', () => {
-    expect(sanitizeFilename('Alex/Rivera:Resume*?<>|2026')).toBe('Alex_Rivera_Resume_2026');
+    expect(sanitizeFilename('Sample/Candidate:Resume*?<>|2026')).toBe('Sample_Candidate_Resume_2026');
   });
 
   it('falls back when title contains only stripped characters or whitespace', () => {

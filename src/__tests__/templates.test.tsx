@@ -23,7 +23,7 @@ describe('ResumeCanvas templates', () => {
       <ResumeCanvas resume={doc} pageRef={createRef<HTMLDivElement>()} />,
     );
 
-    expect(container.textContent).toContain('Alex Rivera');
+    expect(container.textContent).toContain('Sample Candidate');
     expect(container.textContent).toContain('Work Experience');
     expect(container.textContent).toContain('Projects');
     expect(container.textContent).toContain('Certifications');
