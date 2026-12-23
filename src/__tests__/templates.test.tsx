@@ -74,4 +74,33 @@ describe('ResumeCanvas templates', () => {
     expect(container.textContent).not.toContain('Certified Cloud Developer Associate');
     expect(container.textContent).not.toContain('Spanish');
   });
+
+  it.each(['creative-lavender', 'executive-grid', 'tech-emerald'] as const)(
+    'uses a flex-1 primary column in the gapped two-column layout of %s',
+    (tpl) => {
+      const doc = createSampleEnglishResume();
+      doc.styling.template = tpl;
+
+      const { container } = render(
+        <ResumeCanvas resume={doc} pageRef={createRef<HTMLDivElement>()} />,
+      );
+
+      const twoColWrapper = Array.from(container.querySelectorAll('div')).find((el) => {
+        const children = Array.from(el.children);
+        return (
+          el.classList.contains('flex') &&
+          el.style.gap !== '' &&
+          children.length === 2 &&
+          children.some((child) => child.tagName === 'ASIDE')
+        );
+      });
+
+      expect(twoColWrapper).toBeDefined();
+      const children = Array.from(twoColWrapper!.children);
+      const primaryCol = children.find((child) => child.tagName === 'DIV');
+      expect(primaryCol).toBeDefined();
+      expect(primaryCol!.classList.contains('flex-1')).toBe(true);
+      expect(primaryCol!.classList.contains('shrink-0')).toBe(false);
+    },
+  );
 });

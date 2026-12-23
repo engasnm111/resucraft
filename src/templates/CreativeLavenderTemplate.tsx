@@ -155,7 +155,7 @@ export function CreativeLavenderTemplate({
 
         {/* Main right area */}
         <div
-          className="w-[67%] shrink-0 min-w-0 flex flex-col"
+          className="flex-1 min-w-0 flex flex-col"
           style={{ gap: `${gaps.mainSection}px` }}
         >
           {visibility.summary && personal.summary && (
