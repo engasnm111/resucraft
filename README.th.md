@@ -50,8 +50,8 @@
 
 ดาวน์โหลดไฟล์ตัวอย่างด้านล่าง แล้วกดปุ่ม **นำเข้า** (หรือลากไฟล์วางบนหน้าเว็บ ResuCraft) เพื่อทดลองใช้งานและปรับแต่งต่อได้ทันที:
 
-- **ตัวอย่างภาษาอังกฤษ:** [docs/samples/sample-en.resume.json](./docs/samples/sample-en.resume.json) (`Alex Rivera — Senior Product Engineer`, `modern-slate`)
-- **ตัวอย่างภาษาไทย:** [docs/samples/sample-th.resume.json](./docs/samples/sample-th.resume.json) (`ณัฐพล วงศ์สุวรรณ — Full Stack Developer`, `tech-emerald`)
+- **ตัวอย่างภาษาอังกฤษ:** [docs/samples/sample-en.resume.json](./docs/samples/sample-en.resume.json) (`Sample Candidate — Senior Product Engineer`, `modern-slate`)
+- **ตัวอย่างภาษาไทย:** [docs/samples/sample-th.resume.json](./docs/samples/sample-th.resume.json) (`ตัวอย่าง นามสมมติ — Full Stack Developer`, `tech-emerald`)
 
 ไฟล์ตัวอย่างทั้งสองไฟล์ถูกตรวจสอบความถูกต้องอัตโนมัติใน CI ด้วย Zod v4 (`resumeBundleSchema`)
 
@@ -64,20 +64,20 @@
   "schemaVersion": 2,
   "exportedAt": "2026-12-23T00:00:00.000Z",
   "resume": {
-    "id": "sample-th-nattapol",
-    "title": "ณัฐพล วงศ์สุวรรณ — Full Stack Developer",
+    "id": "sample-th-demo",
+    "title": "ตัวอย่าง นามสมมติ — Full Stack Developer",
     "updatedAt": "2026-12-23T00:00:00.000Z",
     "personal": {
-      "name": "ณัฐพล วงศ์สุวรรณ",
+      "name": "ตัวอย่าง นามสมมติ",
       "jobTitle": "Senior Full Stack Developer",
       "summary": "นักพัฒนาซอฟต์แวร์ Full Stack ที่มีประสบการณ์มากกว่า 5 ปีในการออกแบบและพัฒนาเว็บแอปพลิเคชันรองรับผู้ใช้จำนวนมาก เชี่ยวชาญ TypeScript, React, Node.js และ PostgreSQL ให้ความสำคัญกับคุณภาพโค้ด ประสิทธิภาพ และการออกแบบประสบการณ์ผู้ใช้ที่ใช้งานได้จริง",
       "profileImage": null,
       "contact": {
         "phone": "080-000-0192",
-        "email": "nattapol.w@example.com",
+        "email": "sample.th@example.com",
         "address": "กรุงเทพมหานคร ประเทศไทย",
-        "linkedin": "linkedin.com/in/nattapol-example",
-        "website": "nattapol.example.com"
+        "linkedin": "linkedin.com/in/sample-th-demo",
+        "website": "sample-th.example.com"
       }
     },
     "experience": [

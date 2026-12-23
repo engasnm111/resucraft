@@ -14,20 +14,20 @@ export function createId(): string {
 export function createSampleEnglishResume(): ResumeDocument {
   return {
     id: createId(),
-    title: 'Alex Rivera — Product Engineer',
+    title: 'Sample Candidate — Product Engineer',
     updatedAt: new Date().toISOString(),
     personal: {
-      name: 'Alex Rivera',
+      name: 'Sample Candidate',
       jobTitle: 'Senior Product Engineer',
       summary:
         'Product-focused software engineer with 6+ years building accessible, high-throughput web applications in TypeScript, React, and Go. Experienced in leading frontend architecture, designing local-first tools, and shipping measurable performance improvements across B2B developer platforms.',
       profileImage: null,
       contact: {
         phone: '+1 (555) 014-8920',
-        email: 'alex.rivera@example.com',
+        email: 'sample.candidate@example.com',
         address: 'San Francisco, CA',
-        linkedin: 'linkedin.com/in/alex-rivera-example',
-        website: 'alexrivera.example.com',
+        linkedin: 'linkedin.com/in/sample-candidate-demo',
+        website: 'sample-candidate.example.com',
       },
     },
     experience: [
@@ -128,20 +128,20 @@ export function createSampleEnglishResume(): ResumeDocument {
 export function createSampleThaiResume(): ResumeDocument {
   return {
     id: createId(),
-    title: 'ณัฐพล วงศ์สุวรรณ — Full Stack Developer',
+    title: 'ตัวอย่าง นามสมมติ — Full Stack Developer',
     updatedAt: new Date().toISOString(),
     personal: {
-      name: 'ณัฐพล วงศ์สุวรรณ',
+      name: 'ตัวอย่าง นามสมมติ',
       jobTitle: 'Senior Full Stack Developer',
       summary:
         'นักพัฒนาซอฟต์แวร์ Full Stack ที่มีประสบการณ์มากกว่า 5 ปีในการออกแบบและพัฒนาเว็บแอปพลิเคชันรองรับผู้ใช้จำนวนมาก เชี่ยวชาญ TypeScript, React, Node.js และ PostgreSQL ให้ความสำคัญกับคุณภาพโค้ด ประสิทธิภาพ และการออกแบบประสบการณ์ผู้ใช้ที่ใช้งานได้จริง',
       profileImage: null,
       contact: {
         phone: '080-000-0192',
-        email: 'nattapol.w@example.com',
+        email: 'sample.th@example.com',
         address: 'กรุงเทพมหานคร ประเทศไทย',
-        linkedin: 'linkedin.com/in/nattapol-example',
-        website: 'nattapol.example.com',
+        linkedin: 'linkedin.com/in/sample-th-demo',
+        website: 'sample-th.example.com',
       },
     },
     experience: [
